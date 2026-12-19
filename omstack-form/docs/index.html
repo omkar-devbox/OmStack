@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OmStack Form Documentation</title>
+  <link rel="stylesheet" href="assets/docs.css" />
+</head>
+<body>
+  <header class="docs-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a class="brand" href="index.html">
+        <span class="brand-badge">Ω</span>
+        <span>OmStack Form</span>
+        <span class="version-pill">v0.1.0</span>
+      </a>
+    </div>
+    <div class="header-actions">
+      <button id="theme-toggle" class="theme-btn" type="button">Dark Mode</button>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="docs-shell">
+    <aside id="docs-sidebar" class="docs-sidebar" aria-label="Documentation Navigation"></aside>
+
+    <main class="docs-main">
+      <article class="docs-content">
+        <span class="eyebrow">Documentation</span>
+        <h1>OmStack Form Engine</h1>
+        <p class="lead">
+          Zero-dependency, high-performance, schema-driven React Form Engine with fine-grained external store subscriptions, rich input components, built-in validation, Indian ID verification, and managed CSS theming.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="quick-start.html">Quick Start &rarr;</a>
+          <a class="btn btn-secondary" href="installation.html">Installation &amp; Setup</a>
+          <a class="btn btn-secondary" href="api-reference.html">API Reference</a>
+        </div>
+
+        <div class="callout callout--tip">
+          <p><strong>Single Package Import:</strong> Everything — components, hooks, store APIs, validation, resolvers, <code>FormDevTools</code>, CSS manager, and types — is imported from one path: <code>import { ... } from "omstack-form";</code>. Press <code>/</code> anytime to search.</p>
+        </div>
+
+        <h2>Explore the Guides</h2>
+        <div class="card-grid">
+          <a class="card" href="installation.html">
+            <div class="card-title">Installation &amp; Setup</div>
+            <p class="card-desc">Install dependencies, import CSS, run the Vite playground (port 5175), build, and test.</p>
+          </a>
+          <a class="card" href="quick-start.html">
+            <div class="card-title">Quick Start</div>
+            <p class="card-desc">Build your first schema-driven <code>DynamicForm</code> or hook-based form in 5 minutes.</p>
+          </a>
+          <a class="card" href="usage.html">
+            <div class="card-title">Library Usage</div>
+            <p class="card-desc">Package entry points, tree-shaking exports, SSR compatibility, and build outputs.</p>
+          </a>
+          <a class="card" href="form-creation.html">
+            <div class="card-title">Form Creation</div>
+            <p class="card-desc"><code>DynamicForm</code>, <code>JsonFormRenderer</code>, <code>FormBuilder</code>, <code>fromJsonSchema</code>, and layouts.</p>
+          </a>
+          <a class="card" href="fields.html">
+            <div class="card-title">Fields &amp; Components</div>
+            <p class="card-desc">Text, Number, Choice, Security, Media, File, virtualized <code>Select</code>, and <code>DatePicker</code>.</p>
+          </a>
+          <a class="card" href="validation.html">
+            <div class="card-title">Validation</div>
+            <p class="card-desc">Built-in sync/async rules, PAN/GSTIN/Aadhaar, Zod, Yup, Valibot, and Standard Schema.</p>
+          </a>
+          <a class="card" href="theming.html">
+            <div class="card-title">Custom CSS &amp; Theming</div>
+            <p class="card-desc"><code>--sf-*</code> CSS variables, light/dark/system modes, <code>useDefaultCss</code>, and slot overrides.</p>
+          </a>
+          <a class="card" href="advanced.html">
+            <div class="card-title">Advanced Features</div>
+            <p class="card-desc">Declarative rules, computed fields, arrays, draft recovery, undo/redo, RBAC, and DevTools.</p>
+          </a>
+          <a class="card" href="ai-usage.html">
+            <div class="card-title">Using OmStack Form with AI</div>
+            <p class="card-desc">Copy-ready prompts, <code>omstack-form.schema.json</code> context, AI rules, and safe runtime JSON rendering.</p>
+          </a>
+        </div>
+
+        <h2>Architecture Flowchart</h2>
+        <div class="diagram-box">
+          <svg viewBox="0 0 820 340" width="820" height="340" role="img" aria-label="OmStack Form Architecture Flowchart">
+            <defs>
+              <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L9,3 z" fill="#64748b" />
+              </marker>
+            </defs>
+            <!-- Top Row -->
+            <rect x="290" y="14" width="240" height="44" rx="10" fill="#2563eb" />
+            <text x="410" y="41" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">React Application</text>
+
+            <!-- Connectors -->
+            <line x1="350" y1="58" x2="145" y2="96" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)" />
+            <line x1="410" y1="58" x2="410" y2="96" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)" />
+            <line x1="470" y1="58" x2="675" y2="96" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)" />
+
+            <!-- Mode Row -->
+            <rect x="30" y="100" width="230" height="52" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+            <text x="145" y="123" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="700">Schema-Driven</text>
+            <text x="145" y="141" text-anchor="middle" fill="#334155" font-size="11.5">DynamicForm / JsonFormRenderer</text>
+
+            <rect x="295" y="100" width="230" height="52" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+            <text x="410" y="123" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="700">Headless / Hooks</text>
+            <text x="410" y="141" text-anchor="middle" fill="#334155" font-size="11.5">useForm / FormProvider / useField</text>
+
+            <rect x="560" y="100" width="230" height="52" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+            <text x="675" y="123" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="700">Standalone Widgets</text>
+            <text x="675" y="141" text-anchor="middle" fill="#334155" font-size="11.5">TextInput / Select / DatePicker</text>
+
+            <!-- Connectors to Engine -->
+            <line x1="145" y1="152" x2="145" y2="192" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)" />
+            <line x1="145" y1="152" x2="365" y2="192" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)" />
+            <line x1="410" y1="152" x2="410" y2="192" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)" />
+            <line x1="675" y1="152" x2="675" y2="192" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)" />
+
+            <!-- Core Layer -->
+            <rect x="30" y="196" width="230" height="56" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+            <text x="145" y="220" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Schema &amp; Rules Engine</text>
+            <text x="145" y="238" text-anchor="middle" fill="#475569" font-size="11">formMapper / formRules / recovery</text>
+
+            <rect x="295" y="196" width="230" height="56" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+            <text x="410" y="220" text-anchor="middle" fill="#78350f" font-size="12.5" font-weight="700">FormStore (External Store)</text>
+            <text x="410" y="238" text-anchor="middle" fill="#78350f" font-size="11">values / errors / touched / submit</text>
+
+            <rect x="560" y="196" width="230" height="56" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+            <text x="675" y="220" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">FormField &amp; RBAC</text>
+            <text x="675" y="238" text-anchor="middle" fill="#475569" font-size="11">checkFieldAccess + Field Dispatch</text>
+
+            <!-- Connectors to Bottom -->
+            <line x1="145" y1="252" x2="145" y2="282" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)" />
+            <line x1="410" y1="252" x2="410" y2="282" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)" />
+            <line x1="675" y1="252" x2="675" y2="282" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)" />
+
+            <!-- Bottom Row -->
+            <rect x="30" y="286" width="230" height="40" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.4" />
+            <text x="145" y="311" text-anchor="middle" fill="#065f46" font-size="12" font-weight="600">useDefaultCss + --sf-* Theme</text>
+
+            <rect x="295" y="286" width="230" height="40" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.4" />
+            <text x="410" y="311" text-anchor="middle" fill="#065f46" font-size="12" font-weight="600">Validators &amp; Resolvers</text>
+
+            <rect x="560" y="286" width="230" height="40" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.4" />
+            <text x="675" y="311" text-anchor="middle" fill="#065f46" font-size="12" font-weight="600">FormDevTools Inspector</text>
+          </svg>
+          <div class="diagram-caption">High-level architecture of <code>omstack-form</code> separating state, schema engine, validation, fields, and styling.</div>
+        </div>
+
+        <h2>Why OmStack Form?</h2>
+        <ul>
+          <li><strong>Zero runtime dependencies</strong> — only requires <code>react &gt;= 18</code> and <code>react-dom &gt;= 18</code> as peer dependencies.</li>
+          <li><strong>Fine-grained re-renders</strong> — powered by <code>useSyncExternalStore</code> per field path so typing in one field never re-renders the whole form.</li>
+          <li><strong>Virtualized dropdowns</strong> — built-in <code>Select</code> handles 10,000+ options smoothly with minimal DOM nodes.</li>
+          <li><strong>Indian ID support</strong> — native format and checksum validation for <code>PAN</code>, <code>GSTIN</code>, and <code>Aadhaar</code> (Verhoeff algorithm).</li>
+          <li><strong>Single package entry point</strong> — import everything from <code>"omstack-form"</code> with full tree-shaking (<code>"sideEffects": ["**/*.css"]</code>); legacy sub-path exports remain available for backward compatibility.</li>
+          <li><strong>100% <code>DynamicForm</code> integration</strong> — async <code>defaultValues</code>, controlled <code>values</code>, <code>resolver</code>, <code>criteriaMode</code>, <code>serverErrors</code>, <code>showArrayControls</code>, reset/cancel/retry buttons, <code>storeRef</code>, and <code>devTools</code> are all configurable via props.</li>
+        </ul>
+
+        <div class="pager">
+          <span></span>
+          <a class="pager-link pager-link--next" href="installation.html">
+            <span class="pager-label">Next &rarr;</span>
+            <span class="pager-title">Installation &amp; Setup</span>
+          </a>
+        </div>
+
+        <footer class="docs-footer">
+          <span>OmStack Form Engine v0.1.0</span>
+          <span>offline-ready documentation &bull; Built from actual codebase</span>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="assets/docs.js"></script>
+</body>
+</html>

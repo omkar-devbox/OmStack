@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form Creation — OmStack Form</title>
+  <link rel="stylesheet" href="assets/docs.css" />
+</head>
+<body>
+  <header class="docs-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a class="brand" href="index.html">
+        <span class="brand-badge">Ω</span>
+        <span>OmStack Form</span>
+        <span class="version-pill">v0.1.0</span>
+      </a>
+    </div>
+    <div class="header-actions">
+      <button id="theme-toggle" class="theme-btn" type="button">Dark Mode</button>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="docs-shell">
+    <aside id="docs-sidebar" class="docs-sidebar" aria-label="Documentation Navigation"></aside>
+
+    <main class="docs-main">
+      <article class="docs-content">
+        <span class="eyebrow">Core Guide</span>
+        <h1>Form Creation</h1>
+        <p class="lead">OmStack Form supports four ways to build forms: <code>DynamicForm</code>, <code>JsonFormRenderer</code>, <code>FormBuilder</code>, and composable hooks with <code>FormLayout</code>.</p>
+
+        <h2>1. <code>DynamicForm</code> (Recommended for Schema-Driven Forms)</h2>
+        <p>Accepts <code>JsonSchemaInput</code> — a JSON string, a <code>SchemaField[]</code> array, or a <code>VersionedSchema</code> object (<code>{ version, fields, steps }</code>). Every feature in <code>omstack-form</code> can be configured directly through <code>DynamicForm</code> props.</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">tsx</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>import { DynamicForm, type SchemaField } from "omstack-form";
+
+const fields: SchemaField[] = [
+  { name: "company", type: "text", label: "Company Name", required: true, colSpan: 2 },
+  { name: "email", type: "email", label: "Work Email", required: true, email: true },
+  { name: "phone", type: "country-phone", label: "Phone Number" },
+  { name: "notes", type: "textarea", label: "Notes", colSpan: "full" },
+];
+
+export function CompanyForm() {
+  return (
+    &lt;DynamicForm
+      id="company-form"
+      aria-label="Company registration form"
+      schema={fields}
+      columns={2}
+      gap="md"
+      layout="vertical"
+      fieldSize="md"
+      validationMode="onBlur"
+      reValidateMode="onChange"
+      criteriaMode="all"
+      initialValues={{ company: "Acme Corp" }}
+      showResetButton
+      showCancelButton
+      showRetryButton
+      onChange={(values) =&gt; console.log("Live values:", values)}
+      onError={(errors) =&gt; console.warn("Errors:", errors)}
+      onReset={() =&gt; console.log("Form reset")}
+      onSubmit={async (values, { signal }) =&gt; {
+        console.log("Submitted:", values, "Aborted:", signal.aborted);
+      }}
+    /&gt;
+  );
+}</code></pre>
+        </div>
+
+        <h3>Complete <code>DynamicFormProps</code> Reference</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>schema</code></td><td><code>JsonSchemaInput</code></td><td>required</td><td>JSON string, <code>SchemaField[]</code>, or <code>VersionedSchema</code></td></tr>
+              <tr><td><code>onSubmit</code></td><td><code>(values, context) =&gt; unknown | Promise&lt;unknown&gt;</code></td><td>required</td><td>Receives payload and <code>SubmitContext</code> (<code>{ signal }</code>). 1-arg callbacks continue to receive only <code>values</code>.</td></tr>
+              <tr><td><code>onError</code> / <code>onChange</code> / <code>onReset</code></td><td>Callbacks</td><td>—</td><td>Triggered on validation error, value change, or form reset</td></tr>
+              <tr><td><code>store</code> / <code>storeRef</code></td><td><code>FormStore</code> / <code>Ref&lt;FormStore&gt;</code></td><td>internal</td><td>Supply an external store or imperatively access the internal store</td></tr>
+              <tr><td><code>initialValues</code></td><td><code>Record&lt;string, unknown&gt;</code></td><td>—</td><td>Initial values snapshot for dirty tracking and reset</td></tr>
+              <tr><td><code>defaultValues</code></td><td><code>Record | () =&gt; Promise&lt;Record&gt;</code></td><td>—</td><td>Sync or async default values loader (displays loading/error banners automatically)</td></tr>
+              <tr><td><code>values</code></td><td><code>Record&lt;string, unknown&gt;</code></td><td>—</td><td>Controlled external values synchronized into the store</td></tr>
+              <tr><td><code>enableReinitialize</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Resets store when <code>initialValues</code> reference changes</td></tr>
+              <tr><td><code>validationMode</code> / <code>reValidateMode</code></td><td><code>ValidationMode</code></td><td><code>"onBlur"</code></td><td><code>"onChange" | "onBlur" | "onSubmit" | "manual"</code></td></tr>
+              <tr><td><code>criteriaMode</code></td><td><code>"firstError" | "all"</code></td><td><code>"firstError"</code></td><td>Collect first error or all validation errors per field</td></tr>
+              <tr><td><code>rules</code> / <code>validate</code> / <code>resolver</code></td><td>Validation config</td><td>—</td><td>Extra field rules, form-level validator, or Zod/Yup/Valibot/Standard Schema resolver</td></tr>
+              <tr><td><code>serverErrors</code></td><td><code>Record&lt;string, string | string[]&gt;</code></td><td>—</td><td>Server-side errors synced via <code>setServerErrors</code> (supports <code>_form</code> banner)</td></tr>
+              <tr><td><code>submitConcurrency</code></td><td><code>"ignore" | "cancelPrevious"</code></td><td><code>"ignore"</code></td><td>Prevent duplicate submits or cancel in-flight submission via <code>AbortSignal</code></td></tr>
+              <tr><td><code>submitChangedOnly</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Submit only modified (dirty) values</td></tr>
+              <tr><td><code>excludeHiddenOnSubmit</code> / <code>excludeDisabledOnSubmit</code></td><td><code>boolean</code></td><td><code>true</code> / <code>false</code></td><td>Strip hidden or disabled fields from the submitted payload</td></tr>
+              <tr><td><code>transformPayload</code></td><td><code>(values) =&gt; Record</code></td><td>—</td><td>Transform final payload before calling <code>onSubmit</code></td></tr>
+              <tr><td><code>resetOnSuccess</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Reset form after successful submission</td></tr>
+              <tr><td><code>submitLabel</code> / <code>showResetButton</code> / <code>resetLabel</code></td><td><code>string</code> / <code>boolean</code></td><td><code>"Submit"</code> / <code>false</code></td><td>Configure submit and reset buttons</td></tr>
+              <tr><td><code>showCancelButton</code> / <code>cancelLabel</code></td><td><code>boolean</code> / <code>string</code></td><td><code>false</code> / <code>"Cancel"</code></td><td>Show Cancel button while submitting (calls <code>store.cancelSubmit()</code>)</td></tr>
+              <tr><td><code>showRetryButton</code> / <code>retryLabel</code></td><td><code>boolean</code> / <code>string</code></td><td><code>false</code> / <code>"Retry"</code></td><td>Show Retry button after failed/cancelled submit (calls <code>store.retrySubmit()</code>)</td></tr>
+              <tr><td><code>showArrayControls</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Expose <code>useFieldArray</code> controls: Prepend, Append, Up (<code>move</code>), Down (<code>swap</code>), Insert Below, Reset Row (<code>update</code>), Clear All (<code>replace</code>), Remove</td></tr>
+              <tr><td><code>draft</code> / <code>history</code></td><td><code>DraftConfig</code> / <code>boolean</code></td><td>— / <code>false</code></td><td><code>localStorage</code> draft auto-save/restore (PII excluded) &amp; undo/redo history</td></tr>
+              <tr><td><code>sources</code> / <code>customFields</code></td><td>Records</td><td>—</td><td>Data sources for <code>Select</code> &amp; per-form custom field components</td></tr>
+              <tr><td><code>securityContext</code></td><td><code>UserSecurityContext</code></td><td>—</td><td>RBAC roles, permissions &amp; <code>hasPermission</code> callback</td></tr>
+              <tr><td><code>columns</code> / <code>gap</code> / <code>layout</code> / <code>fieldSize</code></td><td>Layout props</td><td><code>2</code> / <code>"md"</code> / <code>"vertical"</code></td><td>Responsive grid columns, spacing, orientation, and field sizing (<code>"so" | "md" | "lg"</code>)</td></tr>
+              <tr><td><code>tokens</code> / <code>theme</code> / <code>unstyled</code> / <code>customCss</code> / <code>customCssId</code></td><td>Theming props</td><td>—</td><td>Scoped <code>--sf-*</code> tokens, light/dark/system mode, unstyled mode, managed custom CSS</td></tr>
+              <tr><td><code>devTools</code></td><td><code>boolean | omit&lt;FormDevToolsProps, "store"&gt;</code></td><td><code>false</code></td><td>Mount floating <code>FormDevTools</code> inspector attached to the form's store</td></tr>
+              <tr><td><code>id</code> / <code>aria-label</code> / <code>className</code></td><td>HTML / A11y props</td><td>—</td><td>Forwarded directly to the underlying <code>&lt;form&gt;</code> element</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2. <code>JsonFormRenderer</code> (Controlled Renderer)</h2>
+        <p>Use <code>JsonFormRenderer</code> when you already manage <code>values</code> and <code>errors</code> in your own React state or external store and only want schema-to-field rendering with grid layout and RBAC support.</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">tsx</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>import React, { useState } from "react";
+import { JsonFormRenderer, type JsonFormSchema } from "omstack-form";
+
+const schema: JsonFormSchema = [
+  { name: "fullName", type: "String (Text)", label: "Full Name", prefixIcon: "user", required: true },
+  { name: "email", type: "Email", label: "Work Email", prefixIcon: "mail", required: true },
+  {
+    name: "department",
+    type: "Select",
+    label: "Department",
+    options: [
+      { label: "Engineering", value: "eng" },
+      { label: "Design", value: "design" },
+      { label: "operations", value: "ops" },
+    ],
+  },
+  { name: "joiningDate", type: "Date", label: "Joining Date", dateFormat: "dd-mm-yyyy" },
+];
+
+export function EmployeeRenderer() {
+  const [values, setValues] = useState&lt;Record&lt;string, unknown&gt;&gt;({});
+  return (
+    &lt;JsonFormRenderer
+      schema={schema}
+      values={values}
+      gridCols={2}
+      gap="md"
+      onChange={(name, value) =&gt; setValues((prev) =&gt; ({ ...prev, [name]: value }))}
+    /&gt;
+  );
+}</code></pre>
+        </div>
+
+        <h2>3. <code>FormBuilder</code> (Visual Schema Editor)</h2>
+        <p>Built-in visual builder that lets users add, reorder, remove, edit field properties, and preview the resulting <code>DynamicForm</code> live.</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">tsx</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>import { FormBuilder } from "omstack-form";
+
+export function Studio() {
+  return (
+    &lt;FormBuilder
+      initialFields={[{ name: "title", type: "text", label: "Title" }]}
+      onChange={(updatedFields) =&gt; {
+        console.log("Updated schema:", updatedFields);
+      }}
+    /&gt;
+  );
+}</code></pre>
+        </div>
+
+        <h2>4. Converting Standard JSON Schema (<code>fromJsonSchema</code>)</h2>
+        <p>Convert Draft-07 / 2020-12 JSON Schema objects (supporting <code>$ref</code>, <code>allOf</code>, <code>oneOf</code>, <code>anyOf</code>, <code>if/then/else</code>) directly into Sutra <code>SchemaField[]</code>:</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">tsx</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>import { fromJsonSchema, isStandardJsonSchema, DynamicForm } from "omstack-form";
+
+const jsonSchema = {
+  $schema: "https://json-schema.org/draft/2020-12/schema",
+  type: "object",
+  required: ["name", "email"],
+  properties: {
+    name: { type: "string", title: "Full Name", minLength: 2 },
+    email: { type: "string", format: "email", title: "Email" },
+    age: { type: "integer", minimum: 18, maximum: 120 },
+  },
+};
+
+export function ConvertedForm() {
+  const fields = isStandardJsonSchema(jsonSchema) ? fromJsonSchema(jsonSchema) : [];
+  return &lt;DynamicForm schema={fields} onSubmit={(v) =&gt; console.log(v)} /&gt;;
+}</code></pre>
+        </div>
+
+        <h2>5. Layout Components</h2>
+        <p>organize manual forms cleanly using responsive layout primitives from <code>omstack-form/fields</code>:</p>
+        <ul>
+          <li><code>FormLayout</code> — Grid container with <code>columns</code> (<code>1 | 2 | 3 | 4</code>), <code>gap</code> (<code>"none" | "so" | "md" | "lg"</code>), <code>layout</code> (<code>"vertical" | "horizontal" | "inline"</code>).</li>
+          <li><code>FormSection</code> — Grouped section with <code>title</code>, <code>description</code>, <code>icon</code>, <code>badge</code>, <code>extra</code>, and <code>divider</code>.</li>
+          <li><code>FormRow</code> — Horizontal row wrapper.</li>
+          <li><code>FormItem</code> — Grid cell accepting <code>colSpan</code> (<code>1 | 2 | 3 | 4 | "full"</code>).</li>
+          <li><code>FormActions</code> — Footer action bar with <code>align</code> (<code>"left" | "center" | "right" | "between"</code>) and <code>sticky</code>.</li>
+        </ul>
+
+        <div class="pager">
+          <a class="pager-link" href="usage.html">
+            <span class="pager-label">&larr; Previous</span>
+            <span class="pager-title">Library Usage</span>
+          </a>
+          <a class="pager-link pager-link--next" href="fields.html">
+            <span class="pager-label">Next &rarr;</span>
+            <span class="pager-title">Fields &amp; Components</span>
+          </a>
+        </div>
+
+        <footer class="docs-footer">
+          <span>OmStack Form Engine v0.1.0</span>
+          <span>Form Creation</span>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Usage — OmStack Form</title>
+  <link rel="stylesheet" href="assets/docs.css" />
+</head>
+<body>
+  <header class="docs-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a class="brand" href="index.html">
+        <span class="brand-badge">Ω</span>
+        <span>OmStack Form</span>
+        <span class="version-pill">v0.1.0</span>
+      </a>
+    </div>
+    <div class="header-actions">
+      <button id="theme-toggle" class="theme-btn" type="button">Dark Mode</button>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="docs-shell">
+    <aside id="docs-sidebar" class="docs-sidebar" aria-label="Documentation Navigation"></aside>
+
+    <main class="docs-main">
+      <article class="docs-content">
+        <span class="eyebrow">Getting Started</span>
+        <h1>Library Usage &amp; Entry Points</h1>
+        <p class="lead"><code>omstack-form</code> exposes granular ESM sub-path exports so bundlers can tree-shake unused widgets and keep your app bundle lean.</p>
+
+        <h2>Package Exports Map</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Import Path</th><th>Source / Dist</th><th>What It Exports</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>omstack-form</code></td><td><code>./dist/index.js</code></td><td>Full client entry (re-exports core, fields, select, calendar, validation, schema, CSS manager, utils)</td></tr>
+              <tr><td><code>omstack-form/core</code></td><td><code>./dist/core.js</code></td><td><code>createFormStore</code>, <code>FormProvider</code>, <code>useForm</code>, <code>useFormContext</code>, <code>useField</code>, <code>useFieldArray</code>, <code>useWatch</code>, <code>useFormMeta</code></td></tr>
+              <tr><td><code>omstack-form/fields</code></td><td><code>./dist/fields.js</code></td><td><code>FormField</code>, <code>FormLayout</code>, <code>FormSection</code>, <code>FormRow</code>, <code>FormItem</code>, <code>FormActions</code>, all basic &amp; advanced fields</td></tr>
+              <tr><td><code>omstack-form/fields/advanced</code></td><td><code>./dist/fields.js</code></td><td>Alias for <code>omstack-form/fields</code></td></tr>
+              <tr><td><code>omstack-form/select</code></td><td><code>./dist/select.js</code></td><td><code>Select</code> component &amp; select types</td></tr>
+              <tr><td><code>omstack-form/calendar</code></td><td><code>./dist/calendar.js</code></td><td><code>DatePicker</code> component &amp; calendar types</td></tr>
+              <tr><td><code>omstack-form/validation</code></td><td><code>./dist/validation.js</code></td><td><code>validateFieldValue</code>, <code>validateFieldSyncAll</code>, <code>isPAN</code>, <code>isGSTIN</code>, <code>isAadhaar</code>, <code>registerValidator</code>, <code>getValidator</code></td></tr>
+              <tr><td><code>omstack-form/resolvers</code></td><td><code>./dist/resolvers.js</code></td><td><code>standardSchemaResolver</code>, <code>zodResolver</code>, <code>yupResolver</code>, <code>valibotResolver</code></td></tr>
+              <tr><td><code>omstack-form/schema</code></td><td><code>./dist/schema.js</code></td><td><code>DynamicForm</code>, <code>JsonFormRenderer</code>, <code>FormBuilder</code>, <code>registerFieldType</code>, <code>fromJsonSchema</code>, schema mapper &amp; rules</td></tr>
+              <tr><td><code>omstack-form/devtools</code></td><td><code>./dist/devtools.js</code></td><td><code>FormDevTools</code> floating inspector panel</td></tr>
+              <tr><td><code>omstack-form/styles/structure.css</code></td><td><code>./dist/styles/structure.css</code></td><td>Structural layout CSS only</td></tr>
+              <tr><td><code>omstack-form/styles/theme.css</code></td><td><code>./dist/styles/theme.css</code></td><td>Default light/dark/system theme tokens (<code>--sf-*</code>)</td></tr>
+              <tr><td><code>omstack-form/styles/omstack-form.css</code></td><td><code>./dist/styles/omstack-form.css</code></td><td>Combined stylesheet importing both structure and theme</td></tr>
+              <tr><td><code>omstack-form/omstack-form.schema.json</code></td><td><code>./schemas/omstack-form.schema.json</code></td><td>Unified JSON Schema definition</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Single Package Import (Recommended)</h2>
+        <p>Every component, hook, store API, validator, resolver, DevTools panel, CSS manager utility, and TypeScript type is exported directly from the main <code>omstack-form</code> entry point:</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">tsx</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>import {
+  DynamicForm,
+  useForm,
+  FormProvider,
+  useField,
+  useFieldArray,
+  TextInput,
+  FormLayout,
+  Select,
+  DatePicker,
+  zodResolver,
+  FormDevTools,
+  type LoadOptionsParams,
+} from "omstack-form";</code></pre>
+        </div>
+
+        <div class="callout callout--tip">
+          <p><strong>Backward compatibility:</strong> Existing sub-path exports (<code>omstack-form/core</code>, <code>omstack-form/select</code>, etc.) remain available in <code>package.json</code>, and <code>"sideEffects": ["**/*.css"]</code> preserves full tree-shaking.</p>
+        </div>
+
+        <h2>React Server Components &amp; SSR</h2>
+        <p>The build automatically prepends <code>"use client";</code> to all client entry bundles (<code>index.js</code>, <code>core.js</code>, <code>fields.js</code>, <code>select.js</code>, <code>calendar.js</code>, <code>devtools.js</code>, <code>schema.js</code>). Pure logic entries (<code>validation.js</code> and <code>resolvers.js</code>) can safely run on both server and client.</p>
+        <p>The default CSS manager uses <code>useSyncExternalStore</code> with a frozen <code>SERVER_SNAPSHOT</code> and an isomorphic layout effect fallback so SSR hydration never warns or duplicates <code>&lt;style&gt;</code> tags.</p>
+
+        <div class="callout callout--tip">
+          <p><strong>Side effects:</strong> <code>package.json</code> declares <code>"sideEffects": ["**/*.css"]</code>, enabling aggressive tree-shaking in Vite, Rollup, webpack, and esbuild.</p>
+        </div>
+
+        <div class="pager">
+          <a class="pager-link" href="quick-start.html">
+            <span class="pager-label">&larr; Previous</span>
+            <span class="pager-title">Quick Start</span>
+          </a>
+          <a class="pager-link pager-link--next" href="form-creation.html">
+            <span class="pager-label">Next &rarr;</span>
+            <span class="pager-title">Form Creation</span>
+          </a>
+        </div>
+
+        <footer class="docs-footer">
+          <span>OmStack Form Engine v0.1.0</span>
+          <span>Library Usage</span>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="assets/docs.js"></script>
+</body>
+</html>

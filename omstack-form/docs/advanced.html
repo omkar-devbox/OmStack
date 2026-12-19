@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced Features — OmStack Form</title>
+  <link rel="stylesheet" href="assets/docs.css" />
+</head>
+<body>
+  <header class="docs-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a class="brand" href="index.html">
+        <span class="brand-badge">Ω</span>
+        <span>OmStack Form</span>
+        <span class="version-pill">v0.1.0</span>
+      </a>
+    </div>
+    <div class="header-actions">
+      <button id="theme-toggle" class="theme-btn" type="button">Dark Mode</button>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="docs-shell">
+    <aside id="docs-sidebar" class="docs-sidebar" aria-label="Documentation Navigation"></aside>
+
+    <main class="docs-main">
+      <article class="docs-content">
+        <span class="eyebrow">Reference &amp; Deep Dive</span>
+        <h1>Advanced Features</h1>
+        <p class="lead">Go beyond simple inputs with declarative condition rules, computed formulas, repeatable field arrays, draft recovery, undo/redo history, RBAC access control, and live DevTools.</p>
+
+        <h2>1. Declarative Rules (<code>visibleWhen</code>, <code>requiredWhen</code>, <code>disabledWhen</code>)</h2>
+        <p>Condition trees support <code>eq</code>, <code>neq</code>, <code>in</code>, <code>notIn</code>, <code>gt</code>, <code>lt</code>, <code>truthy</code>, and boolean combinators <code>all</code> / <code>any</code>.</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">ts</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>const schema = [
+  { name: "accountType", type: "select", options: ["personal", "business"] },
+  {
+    name: "gstin",
+    type: "gstin",
+    label: "GSTIN",
+    visibleWhen: { field: "accountType", eq: "business" },
+    requiredWhen: { field: "accountType", eq: "business" },
+  },
+];</code></pre>
+        </div>
+
+        <h2>2. Computed Fields</h2>
+        <p>Derive values automatically using <code>op: "add" | "subtract" | "multiply" | "divide" | "concat"</code>:</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">ts</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>const schema = [
+  { name: "qty", type: "number", default: 2 },
+  { name: "price", type: "number", default: 500 },
+  {
+    name: "total",
+    type: "readonly",
+    label: "Total Amount",
+    computed: { op: "multiply", fields: ["qty", "price"] },
+  },
+];</code></pre>
+        </div>
+
+        <h2>3. Repeatable Arrays (<code>useFieldArray</code> &amp; <code>showArrayControls</code>)</h2>
+        <p>In <code>DynamicForm</code>, define nested <code>fields</code> with <code>minItems</code>, <code>maxItems</code>, and <code>addLabel</code>. Enable <code>showArrayControls</code> to expose all array operations directly in the UI: <strong>Prepend</strong>, <strong>Append</strong>, <strong>Up</strong> (<code>move</code>), <strong>Down</strong> (<code>swap</code>), <strong>Insert Below</strong> (<code>insert</code>), <strong>Reset Row</strong> (<code>update</code>), <strong>Clear All</strong> (<code>replace</code>), and <strong>Remove</strong>.</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">tsx</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>import { DynamicForm } from "omstack-form";
+
+&lt;DynamicForm
+  schema={[
+    {
+      name: "items",
+      type: "array",
+      label: "Line Items",
+      minItems: 1,
+      fields: [
+        { name: "label", type: "text", label: "Item Label" },
+        { name: "qty", type: "number", label: "Qty", defaultValue: 1 },
+      ],
+    },
+  ]}
+  showArrayControls
+  onSubmit={console.log}
+/&gt;</code></pre>
+        </div>
+
+        <p>For custom headless UIs, call <code>useFieldArray</code> directly:</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">tsx</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>import { useFieldArray } from "omstack-form";
+
+function LineItems() {
+  const { fields, append, prepend, move, swap, remove } = useFieldArray&lt;{ item: string; qty: number }&gt;({
+    name: "items",
+  });
+  return (
+    &lt;div&gt;
+      {fields.map((field, idx) =&gt; (
+        &lt;div key={field.id}&gt;
+          &lt;span&gt;Row {idx + 1}&lt;/span&gt;
+          &lt;button type="button" onClick={() =&gt; move(idx, Math.max(0, idx - 1))}&gt;Up&lt;/button&gt;
+          &lt;button type="button" onClick={() =&gt; swap(idx, Math.min(fields.length - 1, idx + 1))}&gt;Down&lt;/button&gt;
+          &lt;button type="button" onClick={() =&gt; remove(idx)}&gt;Remove&lt;/button&gt;
+        &lt;/div&gt;
+      ))}
+      &lt;button type="button" onClick={() =&gt; prepend({ item: "", qty: 1 })}&gt;+ Prepend&lt;/button&gt;
+      &lt;button type="button" onClick={() =&gt; append({ item: "", qty: 1 })}&gt;+ Add Item&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <h2>3b. Async Defaults, Server Errors, Cancellation &amp; Retry</h2>
+        <p>Pass <code>defaultValues</code> (async function), <code>serverErrors</code> (including optional <code>_form</code> banner), <code>submitConcurrency</code>, and action button flags directly to <code>DynamicForm</code>:</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">tsx</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>import { createRef } from "react";
+import { DynamicForm, type FormStore } from "omstack-form";
+
+const storeRef = createRef&lt;FormStore&gt;();
+
+&lt;DynamicForm
+  storeRef={storeRef}
+  schema={schema}
+  defaultValues={async () =&gt; ({ name: "Aarav" })}
+  serverErrors={{ email: "Already registered", _form: "Please check highlighted fields" }}
+  criteriaMode="all"
+  submitConcurrency="cancelPrevious"
+  showResetButton
+  showCancelButton
+  showRetryButton
+  onSubmit={async (values, { signal }) =&gt; {
+    await fetch("/api/save", { method: "POST", body: JSON.stringify(values), signal });
+  }}
+/&gt;</code></pre>
+        </div>
+
+        <h2>4. Draft Auto-Save &amp; Undo/Redo History</h2>
+        <p>Pass <code>draft</code> and <code>history</code> to <code>DynamicForm</code>. Sensitive field types (<code>password</code>, <code>otp</code>, <code>pin</code>, <code>pan</code>, <code>gstin</code>, <code>aadhaar</code>, <code>signature</code>, <code>camera</code>, <code>file</code>, <code>multi-file</code>, <code>image-crop</code>, <code>import</code>, <code>hidden</code>, <code>array</code>), <code>isPII</code> fields, <code>readonly</code> fields, <code>computed</code> fields, and role-restricted fields are automatically excluded from <code>localStorage</code> persistence.</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">tsx</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>&lt;DynamicForm
+  schema={schema}
+  draft={{ key: "customer-onboarding", fields: ["name", "email", "notes"], delayMs: 400 }}
+  history={true}
+  onSubmit={(values) =&gt; console.log("Submitted &amp; draft cleared:", values)}
+/&gt;</code></pre>
+        </div>
+
+        <h2>5. Role-Based Access Control (RBAC)</h2>
+        <p>Protect fields with <code>roles</code>, <code>permissions</code>, and <code>roleAction</code> (<code>"hide" | "disable" | "readonly"</code>). <code>FormField</code> checks access automatically via <code>checkFieldAccess()</code>.</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">ts</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>{
+  name: "adminNotes",
+  type: "textarea",
+  label: "Admin only Notes",
+  roles: ["admin"],
+  roleAction: "hide",
+  colSpan: "full",
+}</code></pre>
+        </div>
+
+        <h2>6. Custom Field Registration</h2>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">tsx</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>import { registerFieldType } from "omstack-form";
+
+registerFieldType("my-badge-input", ({ value, onChange, label }) =&gt; (
+  &lt;label&gt;
+    {label}
+    &lt;input value={String(value ?? "")} onChange={(e) =&gt; onChange(e.target.value)} /&gt;
+  &lt;/label&gt;
+));</code></pre>
+        </div>
+
+        <h2>7. Floating <code>FormDevTools</code></h2>
+        <p>Inspect live form <strong>State</strong>, registered <strong>Fields</strong>, <strong>Validation</strong> errors, and submission <strong>History</strong> in a floating collapsible panel. Either enable it directly on <code>DynamicForm</code> via <code>devTools</code> or mount it manually:</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">tsx</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>import { DynamicForm, FormDevTools } from "omstack-form";
+
+// option A: Directly inside DynamicForm
+&lt;DynamicForm schema={schema} devTools={{ defaultOpen: false, position: "bottom-right" }} onSubmit={console.log} /&gt;
+
+// option B: Standalone with your own store
+&lt;FormDevTools store={store} defaultOpen={false} position="bottom-right" /&gt;</code></pre>
+        </div>
+
+        <div class="pager">
+          <a class="pager-link" href="api-reference.html">
+            <span class="pager-label">&larr; Previous</span>
+            <span class="pager-title">API Reference</span>
+          </a>
+          <a class="pager-link pager-link--next" href="examples.html">
+            <span class="pager-label">Next &rarr;</span>
+            <span class="pager-title">Examples &amp; Best Practices</span>
+          </a>
+        </div>
+
+        <footer class="docs-footer">
+          <span>OmStack Form Engine v0.1.0</span>
+          <span>Advanced Features</span>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="assets/docs.js"></script>
+</body>
+</html>

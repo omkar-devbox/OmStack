@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Installation &amp; Setup — OmStack Form</title>
+  <link rel="stylesheet" href="assets/docs.css" />
+</head>
+<body>
+  <header class="docs-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a class="brand" href="index.html">
+        <span class="brand-badge">Ω</span>
+        <span>OmStack Form</span>
+        <span class="version-pill">v0.1.0</span>
+      </a>
+    </div>
+    <div class="header-actions">
+      <button id="theme-toggle" class="theme-btn" type="button">Dark Mode</button>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="docs-shell">
+    <aside id="docs-sidebar" class="docs-sidebar" aria-label="Documentation Navigation"></aside>
+
+    <main class="docs-main">
+      <article class="docs-content">
+        <span class="eyebrow">Getting Started</span>
+        <h1>Installation &amp; Setup</h1>
+        <p class="lead">Set up <code>omstack-form</code> locally, run the interactive playground, build the ES module bundles, and execute the test suite.</p>
+
+        <h2>Prerequisites</h2>
+        <ul>
+          <li><strong>Node.js:</strong> 18+ recommended</li>
+          <li><strong>npm:</strong> 9+</li>
+          <li><strong>Peer Dependencies:</strong> <code>react &gt;= 18.0.0</code> and <code>react-dom &gt;= 18.0.0</code></li>
+        </ul>
+
+        <h2>Step-by-Step Local Setup</h2>
+        <ol class="steps">
+          <li>
+            <strong>Navigate to the <code>omstack-form</code> folder</strong>
+            <div class="code-block">
+              <div class="code-header"><span class="code-lang">bash</span><button class="copy-btn" type="button">Copy</button></div>
+              <pre><code>cd omstack-form</code></pre>
+            </div>
+          </li>
+          <li>
+            <strong>Install development dependencies</strong>
+            <div class="code-block">
+              <div class="code-header"><span class="code-lang">bash</span><button class="copy-btn" type="button">Copy</button></div>
+              <pre><code>npm install</code></pre>
+            </div>
+          </li>
+          <li>
+            <strong>Start the interactive Playground</strong>
+            <p>Runs Vite using <code>playground/vite.config.ts</code> on port <code>5175</code>.</p>
+            <div class="code-block">
+              <div class="code-header"><span class="code-lang">bash</span><button class="copy-btn" type="button">Copy</button></div>
+              <pre><code>npm run dev</code></pre>
+            </div>
+            <p>open <code>http://localhost:5175</code> in your browser.</p>
+          </li>
+        </ol>
+
+        <h2>Installing as a Package in Another App</h2>
+        <p>You can install the pre-packed tarball located in <code>packages/omstack-form-0.1.0.tgz</code>:</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">bash</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>npm install ./path/to/omstack-form/packages/omstack-form-0.1.0.tgz</code></pre>
+        </div>
+
+        <h2>Importing Styles</h2>
+        <p><code>DynamicForm</code> automatically injects default styles via <code>useDefaultCss()</code> when no custom CSS is registered. For standalone components or explicit control, import CSS directly:</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">tsx</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>// Both structure and default theme tokens
+import "omstack-form/styles/omstack-form.css";
+
+// or import layers separately
+import "omstack-form/styles/structure.css";
+import "omstack-form/styles/theme.css";</code></pre>
+        </div>
+
+        <h2>Available npm Scripts</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Command</th><th>Script</th><th>Purpose</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>npm run dev</code></td><td><code>vite --config playground/vite.config.ts</code></td><td>Launches the interactive playground on port 5175</td></tr>
+              <tr><td><code>npm run build</code></td><td><code>vite build &amp;&amp; tsc -p tsconfig.build.json</code></td><td>Builds ES bundles, CSS files, schema JSON, and <code>.d.ts</code> declarations into <code>dist/</code></td></tr>
+              <tr><td><code>npm run typecheck</code></td><td><code>tsc --noEmit</code></td><td>Runs strict TypeScript checking across <code>src</code>, <code>tests</code>, and <code>playground</code></td></tr>
+              <tr><td><code>npm test</code></td><td><code>vitest run</code></td><td>Runs all unit, integration, and performance tests once</td></tr>
+              <tr><td><code>npm run test:watch</code></td><td><code>vitest</code></td><td>Runs tests in interactive watch mode</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>What the Build Produces</h2>
+        <p>Running <code>npm run build</code> compiles into <code>dist/</code>:</p>
+        <ul>
+          <li>Entry bundles: <code>index.js</code>, <code>core.js</code>, <code>fields.js</code>, <code>select.js</code>, <code>calendar.js</code>, <code>validation.js</code>, <code>resolvers.js</code>, <code>devtools.js</code>, <code>schema.js</code></li>
+          <li>Shared code-split chunks in <code>dist/chunks/</code></li>
+          <li>Stylesheets: <code>dist/styles/structure.css</code>, <code>dist/styles/theme.css</code>, and <code>dist/styles/omstack-form.css</code></li>
+          <li>Extracted schema: <code>dist/text-input.schema.json</code></li>
+          <li>TypeScript declarations (<code>.d.ts</code> &amp; <code>.d.ts.map</code>) for every source module</li>
+        </ul>
+
+        <div class="pager">
+          <a class="pager-link" href="index.html">
+            <span class="pager-label">&larr; Previous</span>
+            <span class="pager-title">overview</span>
+          </a>
+          <a class="pager-link pager-link--next" href="quick-start.html">
+            <span class="pager-label">Next &rarr;</span>
+            <span class="pager-title">Quick Start</span>
+          </a>
+        </div>
+
+        <footer class="docs-footer">
+          <span>OmStack Form Engine v0.1.0</span>
+          <span>Installation &amp; Setup</span>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="assets/docs.js"></script>
+</body>
+</html>

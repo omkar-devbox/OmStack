@@ -1,0 +1,1561 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Om Form fields",
+  "type": "array",
+  "items": {
+    "oneOf": [
+      {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "allOf": [
+          {
+            "$ref": "#/$defs/common"
+          },
+          {
+            "$ref": "#/$defs/text"
+          }
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "text",
+              "tel",
+              "phone",
+              "url",
+              "email",
+              "readonly",
+              "search"
+            ]
+          },
+          "defaultValue": {
+            "type": "string"
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "allOf": [
+          {
+            "$ref": "#/$defs/common"
+          },
+          {
+            "$ref": "#/$defs/text"
+          }
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "password"
+            ]
+          },
+          "showPasswordToggle": {
+            "type": "boolean"
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "allOf": [
+          {
+            "$ref": "#/$defs/common"
+          },
+          {
+            "$ref": "#/$defs/text"
+          }
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "textarea"
+            ]
+          },
+          "defaultValue": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "maskChar": false,
+          "showLast": false,
+          "revealMs": false,
+          "hideOnBlur": false
+        },
+        "unevaluatedProperties": false
+      },
+      {
+        "type": "object",
+        "required": [
+          "name",
+          "type",
+          "mask"
+        ],
+        "allOf": [
+          {
+            "$ref": "#/$defs/common"
+          },
+          {
+            "$ref": "#/$defs/text"
+          }
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "masked"
+            ]
+          },
+          "mask": {
+            "type": "string",
+            "minLength": 1
+          },
+          "defaultValue": {
+            "type": "string"
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "allOf": [
+          {
+            "$ref": "#/$defs/common"
+          },
+          {
+            "$ref": "#/$defs/text"
+          }
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "number"
+            ]
+          },
+          "min": {
+            "type": "number"
+          },
+          "max": {
+            "type": "number"
+          },
+          "defaultValue": {
+            "type": "number"
+          },
+          "stepSize": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "allOf": [
+          {
+            "$ref": "#/$defs/common"
+          },
+          {
+            "$ref": "#/$defs/text"
+          }
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "decimal",
+              "percentage"
+            ]
+          },
+          "min": {
+            "type": "number"
+          },
+          "max": {
+            "type": "number"
+          },
+          "defaultValue": {
+            "type": "number"
+          },
+          "decimals": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "allOf": [
+          {
+            "$ref": "#/$defs/common"
+          },
+          {
+            "$ref": "#/$defs/text"
+          }
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "currency"
+            ]
+          },
+          "min": {
+            "type": "number"
+          },
+          "max": {
+            "type": "number"
+          },
+          "defaultValue": {
+            "type": "number"
+          },
+          "decimals": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "allOf": [
+          {
+            "$ref": "#/$defs/common"
+          }
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "otp"
+            ]
+          },
+          "textCase": {
+            "enum": [
+              "upper",
+              "lower",
+              "capitalize",
+              "title"
+            ]
+          },
+          "digits": {
+            "enum": [
+              "latin",
+              "devanagari"
+            ],
+            "description": "Convert between ASCII digits and Devanagari digits. Add allowCharacters digits to exclude other text."
+          },
+          "clearable": {
+            "type": "boolean"
+          },
+          "clearOnEscape": {
+            "type": "boolean"
+          },
+          "selectOnFocus": {
+            "type": "boolean"
+          },
+          "autoComplete": {
+            "type": "string"
+          },
+          "defaultValue": {
+            "type": "string"
+          },
+          "length": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 128
+          },
+          "alphanumeric": {
+            "type": "boolean"
+          },
+          "mask": {
+            "type": "boolean"
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "allOf": [
+          {
+            "$ref": "#/$defs/common"
+          }
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "pin"
+            ]
+          },
+          "textCase": {
+            "enum": [
+              "upper",
+              "lower",
+              "capitalize",
+              "title"
+            ]
+          },
+          "digits": {
+            "enum": [
+              "latin",
+              "devanagari"
+            ],
+            "description": "Convert between ASCII digits and Devanagari digits. Add allowCharacters digits to exclude other text."
+          },
+          "clearable": {
+            "type": "boolean"
+          },
+          "clearOnEscape": {
+            "type": "boolean"
+          },
+          "selectOnFocus": {
+            "type": "boolean"
+          },
+          "autoComplete": {
+            "type": "string"
+          },
+          "defaultValue": {
+            "type": "string"
+          },
+          "length": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 128
+          },
+          "alphanumeric": {
+            "type": "boolean"
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "allOf": [
+          {
+            "$ref": "#/$defs/common"
+          }
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "rating"
+            ]
+          },
+          "max": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "defaultValue": {
+            "type": "number"
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "allOf": [
+          {
+            "$ref": "#/$defs/common"
+          }
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "color"
+            ]
+          },
+          "defaultValue": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "allOf": [
+          {
+            "$ref": "#/$defs/common"
+          }
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "tags"
+            ]
+          },
+          "maxTags": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "defaultValue": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "placeholder": {
+            "type": "string"
+          },
+          "textCase": {
+            "enum": [
+              "upper",
+              "lower",
+              "capitalize",
+              "title"
+            ]
+          },
+          "trimOnPaste": {
+            "type": "boolean"
+          },
+          "allowCharacters": {
+            "enum": [
+              "letters",
+              "letters-and-spaces",
+              "digits",
+              "alphanumeric"
+            ],
+            "description": "Choose one Unicode-aware filter. Use letters-and-spaces for names."
+          },
+          "blockedCharacters": {
+            "type": "string",
+            "description": "Literal list of characters to remove."
+          },
+          "normalizeUnicode": {
+            "type": "boolean"
+          },
+          "removeExtraSpaces": {
+            "type": "boolean"
+          },
+          "clearOnEscape": {
+            "type": "boolean"
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "allOf": [
+          {
+            "$ref": "#/$defs/common"
+          }
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "file",
+              "multi-file"
+            ]
+          },
+          "accept": {
+            "type": "string"
+          },
+          "maxFiles": { "type": "integer", "minimum": 0 },
+          "maxTotalSizeBytes": { "type": "integer", "minimum": 0 },
+          "maxSizeBytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "multiple": {
+            "type": "boolean"
+          },
+          "dropzone": {
+            "type": "boolean"
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "allOf": [
+          {
+            "$ref": "#/$defs/common"
+          }
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "checkbox",
+              "switch"
+            ]
+          },
+          "defaultValue": {
+            "type": "boolean"
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "allOf": [
+          {
+            "$ref": "#/$defs/common"
+          }
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "slider"
+            ]
+          },
+          "min": {
+            "type": "number"
+          },
+          "max": {
+            "type": "number"
+          },
+          "defaultValue": {
+            "type": "number"
+          },
+          "stepSize": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "showValue": {
+            "type": "boolean"
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      {
+        "type": "object",
+        "required": [
+          "name",
+          "type",
+          "options"
+        ],
+        "allOf": [
+          {
+            "$ref": "#/$defs/common"
+          }
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "radio",
+              "checkbox-group"
+            ]
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": [
+                "number",
+                "string",
+                "object"
+              ]
+            }
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "allOf": [
+          {
+            "$ref": "#/$defs/common"
+          }
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "select",
+              "autocomplete"
+            ]
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": [
+                "number",
+                "string",
+                "object"
+              ]
+            }
+          },
+          "isMulti": {
+            "type": "boolean"
+          },
+          "isClearable": {
+            "type": "boolean"
+          },
+          "isSearchable": {
+            "type": "boolean"
+          },
+          "allowCreate": {
+            "type": "boolean"
+          },
+          "placeholder": {
+            "type": "string"
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "allOf": [
+          {
+            "$ref": "#/$defs/common"
+          }
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "date"
+            ]
+          },
+          "minDate": {
+            "type": "string"
+          },
+          "maxDate": {
+            "type": "string"
+          },
+          "showTime": {
+            "type": "boolean"
+          },
+          "disableWeekends": {
+            "type": "boolean"
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "allOf": [
+          {
+            "$ref": "#/$defs/common"
+          }
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "hidden"
+            ]
+          },
+          "defaultValue": {
+            "type": [
+              "number",
+              "string"
+            ]
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "allOf": [
+          {
+            "$ref": "#/$defs/common"
+          }
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "rich-text",
+              "password-strength",
+              "scanner",
+              "pan",
+              "gstin",
+              "aadhaar"
+            ]
+          },
+          "placeholder": {
+            "type": "string"
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "allOf": [
+          {
+            "$ref": "#/$defs/common"
+          }
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "signature",
+              "image-crop",
+              "camera",
+              "import"
+            ]
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "allOf": [
+          {
+            "$ref": "#/$defs/common"
+          }
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "country-phone"
+            ]
+          },
+          "dialCodes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "placeholder": {
+            "type": "string"
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "allOf": [
+          {
+            "$ref": "#/$defs/common"
+          }
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "voice"
+            ]
+          },
+          "lang": {
+            "type": "string"
+          },
+          "placeholder": {
+            "type": "string"
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "allOf": [
+          {
+            "$ref": "#/$defs/common"
+          }
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "address"
+            ]
+          },
+          "suggestions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "debounceMs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "placeholder": {
+            "type": "string"
+          }
+        },
+        "unevaluatedProperties": false
+      }
+    ]
+  },
+  "$defs": {
+    "common": {
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/textInput/properties/name"
+        },
+        "label": {
+          "$ref": "#/$defs/textInput/properties/label"
+        },
+        "hint": {
+          "$ref": "#/$defs/textInput/properties/hint"
+        },
+        "helperText": {
+          "$ref": "#/$defs/textInput/properties/helperText"
+        },
+        "required": {
+          "$ref": "#/$defs/textInput/properties/required"
+        },
+        "disabled": {
+          "$ref": "#/$defs/textInput/properties/disabled"
+        },
+        "readOnly": {
+          "$ref": "#/$defs/textInput/properties/readOnly"
+        },
+        "validation": {
+          "type": "object",
+          "properties": {
+            "required": {
+              "type": [
+                "boolean",
+                "string"
+              ]
+            },
+            "custom": {
+              "type": "string"
+            },
+            "validatorId": {
+              "type": "string"
+            },
+            "dependsOn": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "pattern": {
+              "type": "string"
+            },
+            "email": {
+              "type": [
+                "boolean",
+                "string"
+              ]
+            },
+            "url": {
+              "type": [
+                "boolean",
+                "string"
+              ]
+            },
+            "debounceMs": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "indianId": {
+              "enum": [
+                "pan",
+                "gstin",
+                "aadhaar"
+              ]
+            },
+            "min": {
+              "oneOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "value",
+                    "message"
+                  ],
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              ]
+            },
+            "max": {
+              "oneOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "value",
+                    "message"
+                  ],
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              ]
+            },
+            "minLength": {
+              "oneOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "value",
+                    "message"
+                  ],
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              ]
+            },
+            "maxLength": {
+              "oneOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "value",
+                    "message"
+                  ],
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "dependsOn": {
+          "type": "string"
+        },
+        "optionsByParent": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array"
+          }
+        },
+        "clearOnParentChange": {
+          "type": "boolean"
+        },
+        "disableUntilParent": {
+          "type": "boolean"
+        },
+        "visibleWhen": {
+          "type": "object"
+        },
+        "requiredWhen": {
+          "type": "object"
+        },
+        "disabledWhen": {
+          "type": "object"
+        },
+        "computed": {
+          "type": "object"
+        },
+        "source": {
+          "type": "string"
+        },
+        "step": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "text": {
+      "properties": {
+        "placeholder": {
+          "$ref": "#/$defs/textInput/properties/placeholder"
+        },
+        "autoComplete": {
+          "$ref": "#/$defs/textInput/properties/autoComplete"
+        },
+        "inputMode": {
+          "$ref": "#/$defs/textInput/properties/inputMode"
+        },
+        "lang": {
+          "$ref": "#/$defs/textInput/properties/lang"
+        },
+        "dir": {
+          "$ref": "#/$defs/textInput/properties/dir"
+        },
+        "clearable": {
+          "$ref": "#/$defs/textInput/properties/clearable"
+        },
+        "isClearable": {
+          "$ref": "#/$defs/textInput/properties/isClearable"
+        },
+        "showCount": {
+          "$ref": "#/$defs/textInput/properties/showCount"
+        },
+        "isPII": {
+          "$ref": "#/$defs/textInput/properties/isPII"
+        },
+        "minLength": {
+          "$ref": "#/$defs/textInput/properties/minLength"
+        },
+        "maxLength": {
+          "$ref": "#/$defs/textInput/properties/maxLength"
+        },
+        "trimOnBlur": {
+          "$ref": "#/$defs/textInput/properties/trimOnBlur"
+        },
+        "removeExtraSpaces": {
+          "$ref": "#/$defs/textInput/properties/removeExtraSpaces"
+        },
+        "noSpaces": {
+          "$ref": "#/$defs/textInput/properties/noSpaces"
+        },
+        "normalizeUnicode": {
+          "$ref": "#/$defs/textInput/properties/normalizeUnicode"
+        },
+        "allowLeadingSpace": {
+          "$ref": "#/$defs/textInput/properties/allowLeadingSpace"
+        },
+        "allowConsecutiveSpaces": {
+          "$ref": "#/$defs/textInput/properties/allowConsecutiveSpaces"
+        },
+        "allowSpecialCharacters": {
+          "$ref": "#/$defs/textInput/properties/allowSpecialCharacters"
+        },
+        "trimOnPaste": {
+          "$ref": "#/$defs/textInput/properties/trimOnPaste"
+        },
+        "singleLinePaste": {
+          "$ref": "#/$defs/textInput/properties/singleLinePaste"
+        },
+        "floatingLabel": {
+          "$ref": "#/$defs/textInput/properties/floatingLabel"
+        },
+        "loading": {
+          "$ref": "#/$defs/textInput/properties/loading"
+        },
+        "copyable": {
+          "$ref": "#/$defs/textInput/properties/copyable"
+        },
+        "pasteable": {
+          "$ref": "#/$defs/textInput/properties/pasteable"
+        },
+        "showOptional": {
+          "$ref": "#/$defs/textInput/properties/showOptional"
+        },
+        "skeleton": {
+          "$ref": "#/$defs/textInput/properties/skeleton"
+        },
+        "editable": {
+          "$ref": "#/$defs/textInput/properties/editable"
+        },
+        "selectOnFocus": {
+          "$ref": "#/$defs/textInput/properties/selectOnFocus"
+        },
+        "clearOnEscape": {
+          "$ref": "#/$defs/textInput/properties/clearOnEscape"
+        },
+        "blurOnEnter": {
+          "$ref": "#/$defs/textInput/properties/blurOnEnter"
+        },
+        "focusNextOnEnter": {
+          "$ref": "#/$defs/textInput/properties/focusNextOnEnter"
+        },
+        "autoFocusNext": {
+          "$ref": "#/$defs/textInput/properties/autoFocusNext"
+        },
+        "hideOnBlur": {
+          "$ref": "#/$defs/textInput/properties/hideOnBlur"
+        },
+        "highlightMatches": {
+          "$ref": "#/$defs/textInput/properties/highlightMatches"
+        },
+        "inlineAutocomplete": {
+          "$ref": "#/$defs/textInput/properties/inlineAutocomplete"
+        },
+        "errorTooltip": {
+          "$ref": "#/$defs/textInput/properties/errorTooltip"
+        },
+        "showMinimum": {
+          "$ref": "#/$defs/textInput/properties/showMinimum"
+        },
+        "allowedCharacters": {
+          "$ref": "#/$defs/textInput/properties/allowedCharacters"
+        },
+        "blockedCharacters": {
+          "$ref": "#/$defs/textInput/properties/blockedCharacters"
+        },
+        "tooltip": {
+          "$ref": "#/$defs/textInput/properties/tooltip"
+        },
+        "successMessage": {
+          "$ref": "#/$defs/textInput/properties/successMessage"
+        },
+        "warningMessage": {
+          "$ref": "#/$defs/textInput/properties/warningMessage"
+        },
+        "maskChar": {
+          "$ref": "#/$defs/textInput/properties/maskChar"
+        },
+        "keyboardShortcut": {
+          "$ref": "#/$defs/textInput/properties/keyboardShortcut"
+        },
+        "locale": {
+          "$ref": "#/$defs/textInput/properties/locale"
+        },
+        "debounceMs": {
+          "$ref": "#/$defs/textInput/properties/debounceMs"
+        },
+        "showLast": {
+          "$ref": "#/$defs/textInput/properties/showLast"
+        },
+        "revealMs": {
+          "$ref": "#/$defs/textInput/properties/revealMs"
+        },
+        "warningAt": {
+          "$ref": "#/$defs/textInput/properties/warningAt"
+        },
+        "historySize": {
+          "$ref": "#/$defs/textInput/properties/historySize"
+        },
+        "suggestions": {
+          "$ref": "#/$defs/textInput/properties/suggestions"
+        },
+        "errors": {
+          "$ref": "#/$defs/textInput/properties/errors"
+        },
+        "textCase": {
+          "$ref": "#/$defs/textInput/properties/textCase"
+        },
+        "allowCharacters": {
+          "$ref": "#/$defs/textInput/properties/allowCharacters"
+        },
+        "digits": {
+          "$ref": "#/$defs/textInput/properties/digits"
+        },
+        "variant": {
+          "$ref": "#/$defs/textInput/properties/variant"
+        },
+        "focusEffect": {
+          "$ref": "#/$defs/textInput/properties/focusEffect"
+        },
+        "validationStatus": {
+          "$ref": "#/$defs/textInput/properties/validationStatus"
+        },
+        "counter": {
+          "$ref": "#/$defs/textInput/properties/counter"
+        },
+        "direction": {
+          "$ref": "#/$defs/textInput/properties/direction"
+        },
+        "radius": {
+          "$ref": "#/$defs/textInput/properties/radius"
+        }
+      }
+    },
+    "textInput": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "Om TextInput options",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "const": "text"
+        },
+        "label": {
+          "type": "string"
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "helperText": {
+          "type": "string"
+        },
+        "hint": {
+          "type": "string"
+        },
+        "defaultValue": {
+          "type": "string"
+        },
+        "autoComplete": {
+          "type": "string"
+        },
+        "inputMode": {
+          "type": "string",
+          "enum": [
+            "none",
+            "text",
+            "decimal",
+            "numeric",
+            "tel",
+            "search",
+            "email",
+            "url"
+          ]
+        },
+        "lang": {
+          "type": "string"
+        },
+        "dir": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "ltr",
+            "rtl"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "readOnly": {
+          "type": "boolean"
+        },
+        "clearable": {
+          "type": "boolean"
+        },
+        "isClearable": {
+          "type": "boolean"
+        },
+        "showCount": {
+          "type": "boolean"
+        },
+        "isPII": {
+          "type": "boolean"
+        },
+        "minLength": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxLength": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "trimOnBlur": {
+          "type": "boolean",
+          "description": "Trim leading and trailing whitespace when committing on blur or Enter."
+        },
+        "removeExtraSpaces": {
+          "type": "boolean"
+        },
+        "noSpaces": {
+          "type": "boolean"
+        },
+        "normalizeUnicode": {
+          "type": "boolean"
+        },
+        "allowLeadingSpace": {
+          "type": "boolean"
+        },
+        "allowConsecutiveSpaces": {
+          "type": "boolean"
+        },
+        "allowSpecialCharacters": {
+          "type": "boolean"
+        },
+        "trimOnPaste": {
+          "type": "boolean"
+        },
+        "singleLinePaste": {
+          "type": "boolean"
+        },
+        "floatingLabel": {
+          "type": "boolean"
+        },
+        "loading": {
+          "type": "boolean"
+        },
+        "copyable": {
+          "type": "boolean"
+        },
+        "pasteable": {
+          "type": "boolean"
+        },
+        "showOptional": {
+          "type": "boolean"
+        },
+        "skeleton": {
+          "type": "boolean"
+        },
+        "editable": {
+          "type": "boolean",
+          "description": "Begin read-only. Use Edit to start, blur or press Enter to commit."
+        },
+        "selectOnFocus": {
+          "type": "boolean"
+        },
+        "clearOnEscape": {
+          "type": "boolean"
+        },
+        "blurOnEnter": {
+          "type": "boolean"
+        },
+        "focusNextOnEnter": {
+          "type": "boolean",
+          "description": "Move to the next editable field instead of submitting on Enter."
+        },
+        "autoFocusNext": {
+          "type": "boolean"
+        },
+        "hideOnBlur": {
+          "type": "boolean"
+        },
+        "highlightMatches": {
+          "type": "boolean"
+        },
+        "inlineAutocomplete": {
+          "type": "boolean",
+          "description": "Display a matching suffix. Press Right Arrow at the end to accept."
+        },
+        "errorTooltip": {
+          "type": "boolean"
+        },
+        "showMinimum": {
+          "type": "boolean"
+        },
+        "allowedCharacters": {
+          "type": "string",
+          "description": "Literal list of permitted characters, not a regular expression."
+        },
+        "blockedCharacters": {
+          "type": "string",
+          "description": "Literal list of characters to remove."
+        },
+        "tooltip": {
+          "type": "string"
+        },
+        "successMessage": {
+          "type": "string"
+        },
+        "warningMessage": {
+          "type": "string"
+        },
+        "maskChar": {
+          "type": "string",
+          "description": "Display mask for blurred sensitive fields. Defaults to a bullet."
+        },
+        "keyboardShortcut": {
+          "type": "string",
+          "description": "Focus shortcut, for example ctrl+shift+k."
+        },
+        "locale": {
+          "type": "string",
+          "description": "BCP 47 language tag for case conversion, for example mr-IN."
+        },
+        "debounceMs": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Delay in milliseconds for registered callbacks. Default 300."
+        },
+        "showLast": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Mask all but the final N characters when blurred. While focused the whole value is masked until revealed."
+        },
+        "revealMs": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Hide the value this many milliseconds after revealing. Zero disables the timer."
+        },
+        "warningAt": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Highlight the counter when at most this many UTF-16 units remain. Set maxLength."
+        },
+        "historySize": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Maximum recent committed values held in memory for this input. Disabled for sensitive inputs."
+        },
+        "suggestions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Local suggestions, matched by case-insensitive substring."
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "textCase": {
+          "enum": [
+            "upper",
+            "lower",
+            "capitalize",
+            "title"
+          ]
+        },
+        "allowCharacters": {
+          "enum": [
+            "letters",
+            "letters-and-spaces",
+            "digits",
+            "alphanumeric"
+          ],
+          "description": "Choose one Unicode-aware filter. Use letters-and-spaces for names."
+        },
+        "digits": {
+          "enum": [
+            "latin",
+            "devanagari"
+          ],
+          "description": "Convert between ASCII digits and Devanagari digits. Add allowCharacters digits to exclude other text."
+        },
+        "variant": {
+          "enum": [
+            "outlined",
+            "filled",
+            "underline",
+            "borderless"
+          ]
+        },
+        "focusEffect": {
+          "enum": [
+            "ring",
+            "none"
+          ]
+        },
+        "validationStatus": {
+          "enum": [
+            "success",
+            "warning",
+            "error",
+            "validating"
+          ],
+          "description": "Display feedback only. Use a registered validator for submission rules."
+        },
+        "counter": {
+          "enum": [
+            "characters",
+            "remaining",
+            "words",
+            "circular"
+          ],
+          "description": "Characters count grapheme clusters when available. Remaining and circular use native maxLength units."
+        },
+        "direction": {
+          "enum": [
+            "ltr",
+            "rtl",
+            "auto"
+          ]
+        },
+        "radius": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "CSS border radius, pixels as a number, or full for pill shape."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "type"
+      ],
+      "examples": [
+        {
+          "type": "text",
+          "name": "productCode",
+          "label": "Product code",
+          "textCase": "upper",
+          "allowCharacters": "alphanumeric",
+          "clearable": true,
+          "maxLength": 12,
+          "counter": "remaining"
+        }
+      ]
+    }
+  }
+}

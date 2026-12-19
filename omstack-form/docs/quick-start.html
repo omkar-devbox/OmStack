@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick Start — OmStack Form</title>
+  <link rel="stylesheet" href="assets/docs.css" />
+</head>
+<body>
+  <header class="docs-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a class="brand" href="index.html">
+        <span class="brand-badge">Ω</span>
+        <span>OmStack Form</span>
+        <span class="version-pill">v0.1.0</span>
+      </a>
+    </div>
+    <div class="header-actions">
+      <button id="theme-toggle" class="theme-btn" type="button">Dark Mode</button>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="docs-shell">
+    <aside id="docs-sidebar" class="docs-sidebar" aria-label="Documentation Navigation"></aside>
+
+    <main class="docs-main">
+      <article class="docs-content">
+        <span class="eyebrow">Getting Started</span>
+        <h1>Quick Start</h1>
+        <p class="lead">Build working forms in minutes using either the declarative schema-driven <code>DynamicForm</code> or the headless hooks API.</p>
+
+        <h2>Option 1: Schema-Driven Form (<code>DynamicForm</code>)</h2>
+        <p>Pass an array of <code>SchemaField</code> objects to <code>DynamicForm</code>. It automatically builds the store, lays out columns, wires validation, handles nested dot paths, and manages default CSS.</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">tsx</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>import React from "react";
+import { DynamicForm, type SchemaField } from "omstack-form";
+
+const schema: SchemaField[] = [
+  {
+    name: "customer.name",
+    type: "text",
+    label: "Full Name",
+    required: true,
+    trimOnBlur: true,
+    removeExtraSpaces: true,
+    clearable: true,
+    maxLength: 80,
+    counter: "remaining",
+  },
+  {
+    name: "customer.email",
+    type: "email",
+    label: "Email Address",
+    required: true,
+    email: true,
+  },
+  {
+    name: "order.quantity",
+    type: "number",
+    label: "Quantity",
+    default: 1,
+    min: 1,
+  },
+  {
+    name: "order.delivery_date",
+    type: "date",
+    label: "Delivery Date",
+  },
+];
+
+export function OrderForm() {
+  return (
+    &lt;DynamicForm
+      schema={schema}
+      columns={2}
+      validationMode="onBlur"
+      onSubmit={(values) =&gt; {
+        console.log("Submitted JSON:", values);
+      }}
+    /&gt;
+  );
+}</code></pre>
+        </div>
+
+        <div class="callout">
+          <p><strong>Automatic nested output:</strong> Field names like <code>customer.name</code> and <code>order.quantity</code> automatically produce nested objects on submit: <code>{ customer: { name: "..." }, order: { quantity: 1 } }</code>.</p>
+        </div>
+
+        <h2>Option 2: Hooks-Based Form (<code>useForm</code> + <code>useField</code>)</h2>
+        <p>When you need complete JSX control, create a store with <code>useForm</code>, share it with <code>FormProvider</code>, and subscribe individual fields with <code>useField</code>.</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">tsx</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>import React from "react";
+import {
+  useForm,
+  FormProvider,
+  useField,
+  TextInput,
+  EmailInput,
+} from "omstack-form";
+import "omstack-form/styles/omstack-form.css";
+
+function NameField() {
+  const field = useField&lt;string&gt;("fullName", {
+    rules: { required: "Name is required", minLength: 2 },
+  });
+  return (
+    &lt;TextInput
+      label="Full Name"
+      value={field.value ?? ""}
+      error={field.error}
+      onChange={field.onChange}
+      onBlur={field.onBlur}
+    /&gt;
+  );
+}
+
+function EmailField() {
+  const field = useField&lt;string&gt;("email", {
+    rules: { required: true, email: "Enter a valid email" },
+  });
+  return (
+    &lt;EmailInput
+      label="Email"
+      value={field.value ?? ""}
+      error={field.error}
+      onChange={field.onChange}
+      onBlur={field.onBlur}
+    /&gt;
+  );
+}
+
+export function ProfileForm() {
+  const store = useForm({
+    initialValues: { fullName: "", email: "" },
+    validationMode: "onBlur",
+    onSubmit: (values) =&gt; console.log("Saved:", values),
+  });
+
+  return (
+    &lt;FormProvider store={store}&gt;
+      &lt;form
+        onSubmit={(e) =&gt; {
+          e.preventDefault();
+          store.submit();
+        }}
+      &gt;
+        &lt;NameField /&gt;
+        &lt;EmailField /&gt;
+        &lt;button type="submit"&gt;Save Profile&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/FormProvider&gt;
+  );
+}</code></pre>
+        </div>
+
+        <h2>Form Execution Lifecycle</h2>
+        <div class="diagram-box">
+          <svg viewBox="0 0 800 120" width="800" height="120" role="img" aria-label="Form Execution Lifecycle">
+            <defs>
+              <marker id="arr2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#2563eb" />
+              </marker>
+            </defs>
+            <rect x="12" y="30" width="130" height="58" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+            <text x="77" y="55" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="700">1. Initialize</text>
+            <text x="77" y="72" text-anchor="middle" fill="#334155" font-size="10.5">createFormStore</text>
+
+            <line x1="142" y1="59" x2="170" y2="59" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr2)" />
+
+            <rect x="174" y="30" width="130" height="58" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+            <text x="239" y="55" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="700">2. Register</text>
+            <text x="239" y="72" text-anchor="middle" fill="#334155" font-size="10.5">useField / rules</text>
+
+            <line x1="304" y1="59" x2="332" y2="59" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr2)" />
+
+            <rect x="336" y="30" width="130" height="58" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+            <text x="401" y="55" text-anchor="middle" fill="#78350f" font-size="12" font-weight="700">3. Update</text>
+            <text x="401" y="72" text-anchor="middle" fill="#78350f" font-size="10.5">setValue / rules</text>
+
+            <line x1="466" y1="59" x2="494" y2="59" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr2)" />
+
+            <rect x="498" y="30" width="130" height="58" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+            <text x="563" y="55" text-anchor="middle" fill="#78350f" font-size="12" font-weight="700">4. Validate</text>
+            <text x="563" y="72" text-anchor="middle" fill="#78350f" font-size="10.5">sync / async / zod</text>
+
+            <line x1="628" y1="59" x2="656" y2="59" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr2)" />
+
+            <rect x="660" y="30" width="128" height="58" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="1.6" />
+            <text x="724" y="55" text-anchor="middle" fill="#065f46" font-size="12" font-weight="700">5. Submit</text>
+            <text x="724" y="72" text-anchor="middle" fill="#065f46" font-size="10.5">onSubmit / onError</text>
+          </svg>
+        </div>
+
+        <div class="pager">
+          <a class="pager-link" href="installation.html">
+            <span class="pager-label">&larr; Previous</span>
+            <span class="pager-title">Installation &amp; Setup</span>
+          </a>
+          <a class="pager-link pager-link--next" href="usage.html">
+            <span class="pager-label">Next &rarr;</span>
+            <span class="pager-title">Library Usage</span>
+          </a>
+        </div>
+
+        <footer class="docs-footer">
+          <span>OmStack Form Engine v0.1.0</span>
+          <span>Quick Start</span>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="assets/docs.js"></script>
+</body>
+</html>

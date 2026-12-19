@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Validation — OmStack Form</title>
+  <link rel="stylesheet" href="assets/docs.css" />
+</head>
+<body>
+  <header class="docs-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a class="brand" href="index.html">
+        <span class="brand-badge">Ω</span>
+        <span>OmStack Form</span>
+        <span class="version-pill">v0.1.0</span>
+      </a>
+    </div>
+    <div class="header-actions">
+      <button id="theme-toggle" class="theme-btn" type="button">Dark Mode</button>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="docs-shell">
+    <aside id="docs-sidebar" class="docs-sidebar" aria-label="Documentation Navigation"></aside>
+
+    <main class="docs-main">
+      <article class="docs-content">
+        <span class="eyebrow">Core Guide</span>
+        <h1>Validation &amp; Resolvers</h1>
+        <p class="lead">OmStack Form provides built-in sync/async field rules, Indian ID checksum validators, a named validator registry, and zero-dependency adapters for Zod, Yup, Valibot, and Standard Schema v1.</p>
+
+        <h2>Validation Modes</h2>
+        <p>Set <code>validationMode</code> on <code>DynamicForm</code> or <code>useForm</code>:</p>
+        <ul>
+          <li><code>"onChange"</code> — validates as the user types</li>
+          <li><code>"onBlur"</code> — validates when a field loses focus</li>
+          <li><code>"onSubmit"</code> — validates all fields on form submit</li>
+          <li><code>"manual"</code> — runs only when you explicitly trigger validation</li>
+        </ul>
+
+        <h2>Built-in <code>FieldValidationRules</code></h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Rule</th><th>Type</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>required</code></td><td><code>boolean | string</code></td><td>Fails on null, undefined, whitespace-only string, empty array, or <code>false</code></td></tr>
+              <tr><td><code>min</code> / <code>max</code></td><td><code>number | { value, message }</code></td><td>Numeric lower/upper bounds</td></tr>
+              <tr><td><code>minLength</code> / <code>maxLength</code></td><td><code>number | { value, message }</code></td><td>String or array length bounds</td></tr>
+              <tr><td><code>email</code></td><td><code>boolean | string</code></td><td>Checks email format</td></tr>
+              <tr><td><code>url</code></td><td><code>boolean | string</code></td><td>Checks valid URL</td></tr>
+              <tr><td><code>pattern</code></td><td><code>RegExp | string | { value, message }</code></td><td>Custom regex match</td></tr>
+              <tr><td><code>indianId</code></td><td><code>"pan" | "gstin" | "aadhaar"</code></td><td>Format + checksum validation (auto-enabled on <code>pan</code>, <code>gstin</code>, <code>aadhaar</code> field types)</td></tr>
+              <tr><td><code>validate</code></td><td><code>SyncValidatorFn | AsyncValidatorFn</code></td><td>Custom validator receiving <code>(value, { name, values, signal })</code></td></tr>
+              <tr><td><code>validatorId</code></td><td><code>string</code></td><td>References a validator registered via <code>registerValidator(id, fn)</code></td></tr>
+              <tr><td><code>debounceMs</code></td><td><code>number</code></td><td>Debounce delay for async validators</td></tr>
+              <tr><td><code>when</code></td><td><code>(values) =&gt; boolean</code></td><td>Skip validation unless condition returns <code>true</code></td></tr>
+              <tr><td><code>dependsOn</code></td><td><code>string[]</code></td><td>Re-validate when listed fields change</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Indian ID Validators (<code>omstack-form/validation</code>)</h2>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">ts</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>import { isPAN, isGSTIN, isAadhaar, idError } from "omstack-form";
+
+isPAN("ABCPZ1234F");             // validates 10-char PAN entity code format
+isGSTIN("27ABCDE1234F1Z5");      // validates state code, embedded PAN &amp; base-36 checksum
+isAadhaar("2345 6789 0123");     // validates 12-digit Aadhaar via Verhoeff algorithm
+idError("pan", "INVALID");       // "Invalid PAN"</code></pre>
+        </div>
+
+        <h2>Named Validator Registry</h2>
+        <p>Keep JSON schemas fully serializable by registering custom sync/async functions once at app startup and referencing them by <code>validatorId</code>:</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">ts</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>import { registerValidator } from "omstack-form";
+
+registerValidator("uniqueUsername", async (value, { signal }) =&gt; {
+  const res = await fetch(`/api/check-username?u=${encodeURIComponent(String(value))}`, { signal });
+  const data = await res.json();
+  return data.taken ? "Username is already taken" : undefined;
+});
+
+// In your schema:
+const field = { name: "username", type: "text", validatorId: "uniqueUsername", required: true };</code></pre>
+        </div>
+
+        <h2>External Schema Resolvers (<code>omstack-form/resolvers</code>)</h2>
+        <p>Plug in Zod, Yup, Valibot, or any Standard Schema v1 library without adding runtime dependencies to <code>omstack-form</code>:</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">tsx</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>import {
+  useForm,
+  zodResolver,
+  yupResolver,
+  valibotResolver,
+  standardSchemaResolver,
+} from "omstack-form";
+
+// Zod (prefers Standard Schema v1 if present, else safeParseAsync)
+const store = useForm({
+  resolver: zodResolver(myZodSchema),
+  onSubmit: (values) =&gt; console.log(values),
+});
+
+// Yup (collects all errors using abortEarly: false)
+// const store = useForm({ resolver: yupResolver(myYupSchema) });
+
+// Valibot (prefers Standard Schema v1 if present, else safeParseAsync)
+// const store = useForm({ resolver: valibotResolver(myValibotSchema) });
+
+// Any Standard Schema v1 library
+// const store = useForm({ resolver: standardSchemaResolver(mySchema) });</code></pre>
+        </div>
+
+        <div class="pager">
+          <a class="pager-link" href="fields.html">
+            <span class="pager-label">&larr; Previous</span>
+            <span class="pager-title">Fields &amp; Components</span>
+          </a>
+          <a class="pager-link pager-link--next" href="theming.html">
+            <span class="pager-label">Next &rarr;</span>
+            <span class="pager-title">Custom CSS &amp; Theming</span>
+          </a>
+        </div>
+
+        <footer class="docs-footer">
+          <span>OmStack Form Engine v0.1.0</span>
+          <span>Validation</span>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="assets/docs.js"></script>
+</body>
+</html>

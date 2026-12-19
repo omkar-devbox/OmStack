@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Reference — OmStack Form</title>
+  <link rel="stylesheet" href="assets/docs.css" />
+</head>
+<body>
+  <header class="docs-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a class="brand" href="index.html">
+        <span class="brand-badge">Ω</span>
+        <span>OmStack Form</span>
+        <span class="version-pill">v0.1.0</span>
+      </a>
+    </div>
+    <div class="header-actions">
+      <button id="theme-toggle" class="theme-btn" type="button">Dark Mode</button>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="docs-shell">
+    <aside id="docs-sidebar" class="docs-sidebar" aria-label="Documentation Navigation"></aside>
+
+    <main class="docs-main">
+      <article class="docs-content">
+        <span class="eyebrow">Reference &amp; Deep Dive</span>
+        <h1>API Reference</h1>
+        <p class="lead">Complete reference of every API exported from the single main package entry point: <code>import { ... } from "omstack-form";</code></p>
+
+        <h2>Core Store &amp; Hooks</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Export</th><th>Kind</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>createFormStore(config)</code></td><td>Function</td><td>Creates a headless external <code>FormStore</code> instance</td></tr>
+              <tr><td><code>FormProvider</code></td><td>Component</td><td>Provides a <code>FormStore</code> via React context (<code>&lt;FormProvider store={store}&gt;</code>)</td></tr>
+              <tr><td><code>useForm(config)</code></td><td>Hook</td><td>Creates &amp; persists a <code>FormStore</code> for the component lifetime; handles async defaults, <code>enableReinitialize</code>, and controlled <code>values</code></td></tr>
+              <tr><td><code>useFormContext()</code></td><td>Hook</td><td>Returns the nearest <code>FormStore</code> from context (throws outside <code>FormProvider</code>)</td></tr>
+              <tr><td><code>useField(name, options?)</code></td><td>Hook</td><td>Subscribes to a single field path, registers rules/defaultValue on mount, returns snapshot + <code>onChange</code> + <code>onBlur</code></td></tr>
+              <tr><td><code>useFieldArray({ name, store?, rules? })</code></td><td>Hook</td><td>Returns <code>fields</code> (with stable <code>id</code>), <code>append</code>, <code>prepend</code>, <code>insert</code>, <code>remove</code>, <code>swap</code>, <code>move</code>, <code>replace</code>, <code>update</code>, and <code>error</code></td></tr>
+              <tr><td><code>useWatch(names?, store?)</code></td><td>Hook</td><td>Subscribes to value changes of specific field paths or the whole form</td></tr>
+              <tr><td><code>useFormMeta(store?)</code></td><td>Hook</td><td>Subscribes to form-level metadata snapshot (<code>isSubmitting</code>, <code>isSubmitted</code>, <code>isValid</code>, <code>isDirty</code>, <code>isLoading</code>, <code>isCancelled</code>, <code>defaultValuesError</code>, <code>submitCount</code>)</td></tr>
+              <tr><td><code>useRecovery(store, fields, draft?, history?)</code></td><td>Hook</td><td>Draft auto-save/restore (<code>localStorage</code>) and undo/redo history hook</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>FormStore Methods</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Method</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>getValue</code> / <code>getValues</code> / <code>getDirtyValues</code></td><td>Read single value, all values, or only dirty values</td></tr>
+              <tr><td><code>setValue</code> / <code>setValues</code> / <code>restoreValues</code></td><td>Update values (automatically notifies descendant <code>name.*</code> and <code>name[*]</code> listeners)</td></tr>
+              <tr><td><code>setTouched</code> / <code>isDirty</code> / <code>isTouched</code></td><td>Manage touched and dirty tracking</td></tr>
+              <tr><td><code>getError</code> / <code>getFieldErrors</code> / <code>getFormError</code> / <code>getErrors</code></td><td>Inspect single error, multi-error array (<code>criteriaMode: "all"</code>), or <code>_form</code> error</td></tr>
+              <tr><td><code>setError</code> / <code>setServerErrors</code> / <code>clearErrors</code></td><td>Set/clear field errors or merge server-returned errors</td></tr>
+              <tr><td><code>validateField</code> / <code>validateForm</code></td><td>Run sync/async field and form-level validation</td></tr>
+              <tr><td><code>handleSubmit</code> / <code>cancelSubmit</code> / <code>retrySubmit</code></td><td>Submit with <code>AbortSignal</code> cancellation and retry support</td></tr>
+              <tr><td><code>reset</code> / <code>resetField</code> / <code>syncExternalValues</code> / <code>loadDefaultValues</code></td><td>Reset full form/single field, sync controlled values, or trigger async defaults</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Schema, Rules &amp; Form Engine</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Export</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>DynamicForm</code></td><td>Full-featured schema-driven form supporting every library capability via props</td></tr>
+              <tr><td><code>JsonFormRenderer</code></td><td>Controlled schema-to-field renderer</td></tr>
+              <tr><td><code>FormBuilder</code></td><td>Visual schema builder with live preview</td></tr>
+              <tr><td><code>FormDevTools</code></td><td>Floating inspector panel (State, Fields, Validation, History tabs)</td></tr>
+              <tr><td><code>registerFieldType(type, component)</code></td><td>Registers custom React component for schema JSON field types</td></tr>
+              <tr><td><code>normalizeSchema</code> / <code>normalizeFieldType</code> / <code>humanizeFieldName</code></td><td>Normalizes raw schema definitions and human-readable field type strings</td></tr>
+              <tr><td><code>detectCyclicDependencies</code></td><td>Detects circular dependencies between rules/computed fields</td></tr>
+              <tr><td><code>diffSchemas</code> / <code>patchSchema</code></td><td>Compares and applies <code>SchemaPatchOp</code> mutations to schemas</td></tr>
+              <tr><td><code>registerSource</code> / <code>getRegisteredSource</code></td><td>Registers reusable async/local data sources for selects</td></tr>
+              <tr><td><code>registerFormTemplate</code> / <code>getFormTemplate</code></td><td>Registers reusable form schema templates</td></tr>
+              <tr><td><code>fromJsonSchema</code> / <code>isStandardJsonSchema</code></td><td>Converts standard JSON Schema (Draft-07 / 2020-12) to <code>SchemaField[]</code></td></tr>
+              <tr><td><code>evaluateRule</code> / <code>evaluateComputed</code> / <code>extractRuleDependencies</code></td><td>Evaluates declarative condition trees and computed formulas</td></tr>
+              <tr><td><code>fieldRules</code> / <code>dependentOptions</code> / <code>waiting</code></td><td>Merges validation rules and handles parent-child dependent options/disabled state</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Validation &amp; Resolvers</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Export</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>validateFieldValue</code> / <code>validateFieldSyncAll</code></td><td>Runs sync/async field validation rules</td></tr>
+              <tr><td><code>isPAN</code> / <code>isGSTIN</code> / <code>isAadhaar</code> / <code>idError</code></td><td>Indian ID format and checksum validators (Verhoeff for Aadhaar)</td></tr>
+              <tr><td><code>registerValidator</code> / <code>getValidator</code></td><td>Named validator registry for serializable JSON schemas</td></tr>
+              <tr><td><code>standardSchemaResolver</code></td><td>Adapter for any Standard Schema v1 compliant library</td></tr>
+              <tr><td><code>zodResolver</code> / <code>yupResolver</code> / <code>valibotResolver</code></td><td>Adapters for Zod, Yup, and Valibot</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Select &amp; Calendar Engine Helpers</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Export</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>useSelect</code> / <code>computeVirtualRange</code></td><td>Headless Select state engine and virtualization window math</td></tr>
+              <tr><td><code>formatDateDisplay</code> / <code>formatTimeDisplay</code> / <code>parseStrictDate</code></td><td>Date/time formatting and strict parsing helpers</td></tr>
+              <tr><td><code>getDaysInMonth</code> / <code>getFirstDayOfMonth</code> / <code>isDateDisabled</code></td><td>Calendar grid and disable-state helpers</td></tr>
+              <tr><td><code>getLocaleMonthNames</code> / <code>getLocaleWeekdayNames</code></td><td>Intl-based localized calendar labels</td></tr>
+              <tr><td><code>toIsoDate</code> / <code>toIsoDateTime</code> / <code>toMidnight</code></td><td>ISO conversion and date normalization utilities</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>CSS Manager API (<code>omstack-form</code>)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Export</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>useDefaultCss(options?)</code></td><td>React hook managing default vs custom CSS lifecycle (<code>id</code>, <code>customCss</code>, <code>autoLoadDefault</code>)</td></tr>
+              <tr><td><code>loadDefaultCss()</code> / <code>unloadDefaultCss()</code></td><td>Imperatively mount or remove the singleton default stylesheet</td></tr>
+              <tr><td><code>registerCustomCss(id, css)</code> / <code>unregisterCustomCss(id)</code></td><td>Inject or remove a managed custom <code>&lt;style&gt;</code> tag and coordinate default CSS unloading</td></tr>
+              <tr><td><code>setCustomCssActive(id, active)</code></td><td>Marks external custom CSS active/inactive without injecting a style tag</td></tr>
+              <tr><td><code>hasActiveCustomCss()</code> / <code>isDefaultCssLoaded()</code></td><td>Inspect current CSS manager flags</td></tr>
+              <tr><td><code>getDefaultCssState()</code> / <code>getDefaultCssText()</code></td><td>Read current snapshot or raw combined CSS string (useful for SSR)</td></tr>
+              <tr><td><code>subscribeDefaultCss(listener)</code> / <code>resetDefaultCssManager()</code></td><td>Subscribe to state changes or reset singleton state (for tests)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Utility Helpers (<code>omstack-form</code>)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Export</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>cn(...classes)</code></td><td>Conditional className joiner</td></tr>
+              <tr><td><code>getByPath</code> / <code>setByPath</code> / <code>deleteByPath</code></td><td>Safe nested dot/bracket path helpers</td></tr>
+              <tr><td><code>unflattenObject(flatObj)</code></td><td>Converts flat dot-path keys into nested objects</td></tr>
+              <tr><td><code>checkFieldAccess(config)</code></td><td>Evaluates RBAC roles/permissions and returns <code>{ isAllowed, action }</code></td></tr>
+              <tr><td><code>tokensToCssVars(tokens)</code></td><td>Maps <code>FormThemeTokens</code> to <code>--sf-*</code> CSS variables</td></tr>
+              <tr><td><code>styleConfigToCssVars(config)</code></td><td>Maps <code>FormFieldStyleConfig</code> to <code>--sf-*</code> / <code>--ff-*</code> variables</td></tr>
+              <tr><td><code>resolveIcon(name)</code></td><td>Resolves built-in SVG icons by string name</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pager">
+          <a class="pager-link" href="theming.html">
+            <span class="pager-label">&larr; Previous</span>
+            <span class="pager-title">Custom CSS &amp; Theming</span>
+          </a>
+          <a class="pager-link pager-link--next" href="advanced.html">
+            <span class="pager-label">Next &rarr;</span>
+            <span class="pager-title">Advanced Features</span>
+          </a>
+        </div>
+
+        <footer class="docs-footer">
+          <span>OmStack Form Engine v0.1.0</span>
+          <span>API Reference</span>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="assets/docs.js"></script>
+</body>
+</html>

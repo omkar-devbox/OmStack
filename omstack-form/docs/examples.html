@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examples &amp; Best Practices — OmStack Form</title>
+  <link rel="stylesheet" href="assets/docs.css" />
+</head>
+<body>
+  <header class="docs-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a class="brand" href="index.html">
+        <span class="brand-badge">Ω</span>
+        <span>OmStack Form</span>
+        <span class="version-pill">v0.1.0</span>
+      </a>
+    </div>
+    <div class="header-actions">
+      <button id="theme-toggle" class="theme-btn" type="button">Dark Mode</button>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="docs-shell">
+    <aside id="docs-sidebar" class="docs-sidebar" aria-label="Documentation Navigation"></aside>
+
+    <main class="docs-main">
+      <article class="docs-content">
+        <span class="eyebrow">Reference &amp; Deep Dive</span>
+        <h1>Examples &amp; Best Practices</h1>
+        <p class="lead">Practical recipes and engineering guidelines to get the best performance, security, and maintainability out of <code>omstack-form</code>.</p>
+
+        <h2>Example 1: Dependent Dropdowns (<code>optionsByParent</code>)</h2>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">ts</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>const schema = [
+  {
+    name: "country",
+    type: "select",
+    label: "Country",
+    options: [
+      { label: "India", value: "IN" },
+      { label: "USA", value: "US" },
+    ],
+  },
+  {
+    name: "state",
+    type: "select",
+    label: "State",
+    dependsOn: "country",
+    clearOnParentChange: true,
+    optionsByParent: {
+      IN: ["Maharashtra", "Karnataka", "Gujarat"],
+      US: ["California", "Texas", "New York"],
+    },
+  },
+];</code></pre>
+        </div>
+
+        <h2>Example 2: Async Paginated <code>Select</code></h2>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">tsx</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>import { Select, type LoadOptionsParams } from "omstack-form";
+
+async function loadUsers({ search, page, pageSize, signal }: LoadOptionsParams) {
+  const res = await fetch(
+    `/api/users?q=${encodeURIComponent(search)}&amp;page=${page}&amp;limit=${pageSize}`,
+    { signal },
+  );
+  const data = await res.json();
+  return { options: data.items, hasMore: data.hasMore, total: data.total };
+}
+
+export function UserPicker() {
+  return (
+    &lt;Select
+      label="Assignee"
+      loadOptions={loadUsers}
+      labelKey="name"
+      valueKey="id"
+      isSearchable
+      cacheOptions
+      searchDebounceMs={300}
+      pageSize={25}
+    /&gt;
+  );
+}</code></pre>
+        </div>
+
+        <h2>Example 3: Full-Featured <code>DynamicForm</code> (Single Import)</h2>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">tsx</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>import { createRef } from "react";
+import {
+  DynamicForm,
+  standardSchemaResolver,
+  type FormStore,
+  type SchemaField,
+} from "omstack-form";
+
+const orderSchema: SchemaField[] = [
+  { name: "name", type: "text", label: "Customer Name", required: true },
+  { name: "email", type: "email", label: "Email", email: true },
+  {
+    name: "items",
+    type: "array",
+    label: "Line Items",
+    fields: [{ name: "label", type: "text", label: "Item Label" }],
+  },
+];
+
+export function CompleteOrderForm({ mySchema }: { mySchema: any }) {
+  const storeRef = createRef&lt;FormStore&gt;();
+
+  return (
+    &lt;DynamicForm
+      id="complete-order-form"
+      aria-label="Complete order form"
+      storeRef={storeRef}
+      schema={orderSchema}
+      defaultValues={async () =&gt; ({ name: "Aarav", email: "aarav@example.com" })}
+      resolver={standardSchemaResolver(mySchema)}
+      criteriaMode="all"
+      submitConcurrency="cancelPrevious"
+      showArrayControls
+      showResetButton
+      showCancelButton
+      showRetryButton
+      draft={{ key: "complete-order-draft", fields: ["name", "email"] }}
+      history
+      devTools={{ defaultOpen: false, position: "bottom-right" }}
+      theme="system"
+      onSubmit={async (values, { signal }) =&gt; {
+        await fetch("/api/orders", { method: "POST", body: JSON.stringify(values), signal });
+      }}
+    /&gt;
+  );
+}</code></pre>
+        </div>
+
+        <h2>Best Practices</h2>
+        <ol>
+          <li><strong>Use the single package import:</strong> <code>import { ... } from "omstack-form";</code> works cleanly with Vite, Rollup, webpack, and esbuild tree-shaking.</li>
+          <li><strong>Keep schemas stable &amp; memoized:</strong> define static <code>SchemaField[]</code> outside your component (or wrap dynamic schemas in <code>useMemo</code>) so <code>DynamicForm</code> doesn't re-normalize on every render.</li>
+          <li><strong>Use <code>virtualize</code> for large dropdowns:</strong> benchmark tests show 10,000 options open in ~59ms with only ~14 rendered DOM option nodes when virtualization is enabled.</li>
+          <li><strong>Mark sensitive fields with <code>isPII: true</code>:</strong> ensures they are excluded from <code>localStorage</code> draft persistence even for non-password field types like text or email.</li>
+          <li><strong>Register reusable validators &amp; sources once:</strong> use <code>registerValidator(id, fn)</code> and <code>registerSource(id, config)</code> at app boot so JSON schemas stored in a database stay 100% serializable.</li>
+          <li><strong>Use <code>validationMode="onBlur"</code> for forms with async checks:</strong> combines fast UX with fewer unnecessary network calls (and pair with <code>debounceMs</code> for async rules).</li>
+          <li><strong>Run the Playground while exploring:</strong> execute <code>npm run dev</code> inside <code>omstack-form/</code> and visit <code>http://localhost:5175</code> to test every tab live (basic, advanced, select, calendar, json, renderer, perf).</li>
+        </ol>
+
+        <div class="callout callout--tip">
+          <p><strong>Verified benchmarks (Vitest test suite):</strong> 1000-field form renders in ~283.62ms with ~2.73ms per single-field update; 10,000-option virtualized <code>Select</code> opens in ~59.03ms with only 14 rendered option DOM nodes.</p>
+        </div>
+
+        <div class="pager">
+          <a class="pager-link" href="advanced.html">
+            <span class="pager-label">&larr; Previous</span>
+            <span class="pager-title">Advanced Features</span>
+          </a>
+          <a class="pager-link pager-link--next" href="ai-usage.html">
+            <span class="pager-label">Next &rarr;</span>
+            <span class="pager-title">Using OmStack Form with AI</span>
+          </a>
+        </div>
+
+        <footer class="docs-footer">
+          <span>OmStack Form Engine v0.1.0</span>
+          <span>Examples &amp; Best Practices</span>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="assets/docs.js"></script>
+</body>
+</html>

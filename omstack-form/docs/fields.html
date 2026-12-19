@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fields &amp; Components — OmStack Form</title>
+  <link rel="stylesheet" href="assets/docs.css" />
+</head>
+<body>
+  <header class="docs-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <a class="brand" href="index.html">
+        <span class="brand-badge">Ω</span>
+        <span>OmStack Form</span>
+        <span class="version-pill">v0.1.0</span>
+      </a>
+    </div>
+    <div class="header-actions">
+      <button id="theme-toggle" class="theme-btn" type="button">Dark Mode</button>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="docs-shell">
+    <aside id="docs-sidebar" class="docs-sidebar" aria-label="Documentation Navigation"></aside>
+
+    <main class="docs-main">
+      <article class="docs-content">
+        <span class="eyebrow">Core Guide</span>
+        <h1>Fields &amp; Components</h1>
+        <p class="lead">Every field can be used standalone or rendered via the unified <code>&lt;FormField type="..." /&gt;</code> dispatcher with built-in labels, hints, errors, icons, and RBAC.</p>
+
+        <h2>Basic Text &amp; Number Inputs</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Component</th><th>Schema <code>type</code></th><th>Source Module</th><th>Key Features</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>TextInput</code> / <code>BaseTextInput</code></td><td><code>"text"</code></td><td><code>src/fields/TextInput.tsx</code></td><td>Trim on blur, space rules, character counters, clearable, copy/paste actions, autocomplete suggestions</td></tr>
+              <tr><td><code>EmailInput</code></td><td><code>"email"</code></td><td><code>src/fields/TextInput.tsx</code></td><td>Email input preconfigured</td></tr>
+              <tr><td><code>PasswordInput</code></td><td><code>"password"</code></td><td><code>src/fields/TextInput.tsx</code></td><td>Password visibility toggle</td></tr>
+              <tr><td><code>PhoneInput</code></td><td><code>"tel"</code></td><td><code>src/fields/TextInput.tsx</code></td><td>Telephone input</td></tr>
+              <tr><td><code>URLInput</code></td><td><code>"url"</code></td><td><code>src/fields/TextInput.tsx</code></td><td>URL input</td></tr>
+              <tr><td><code>Textarea</code></td><td><code>"textarea"</code></td><td><code>src/fields/TextInput.tsx</code></td><td>Multi-line text with counters &amp; text options</td></tr>
+              <tr><td><code>ReadonlyField</code></td><td><code>"readonly"</code></td><td><code>src/fields/TextInput.tsx</code></td><td>Read-only display field</td></tr>
+              <tr><td><code>MaskedInput</code></td><td><code>"masked"</code></td><td><code>src/fields/TextInput.tsx</code></td><td>Pattern masking (requires <code>mask</code> prop)</td></tr>
+              <tr><td><code>SearchInput</code></td><td><code>"search"</code></td><td><code>src/fields/TextInput.tsx</code></td><td>Search input with clear control</td></tr>
+              <tr><td><code>AddressAutocomplete</code></td><td><code>"address"</code></td><td><code>src/fields/TextInput.tsx</code></td><td>Address lookup input</td></tr>
+              <tr><td><code>CountryPhone</code></td><td><code>"country-phone"</code></td><td><code>src/fields/TextInput.tsx</code></td><td>Country code + phone number input</td></tr>
+              <tr><td><code>NumberInput</code></td><td><code>"number"</code></td><td><code>src/fields/NumberInput.tsx</code></td><td>Standard numeric input</td></tr>
+              <tr><td><code>CurrencyInput</code></td><td><code>"currency"</code></td><td><code>src/fields/NumberInput.tsx</code></td><td>Formatted currency input</td></tr>
+              <tr><td><code>DecimalInput</code></td><td><code>"decimal"</code></td><td><code>src/fields/NumberInput.tsx</code></td><td>Decimal precision input</td></tr>
+              <tr><td><code>PercentageInput</code></td><td><code>"percentage"</code></td><td><code>src/fields/NumberInput.tsx</code></td><td>Percentage input</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Choice, Toggle &amp; Utility Controls</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Component</th><th>Schema <code>type</code></th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>Checkbox</code> / <code>CheckboxGroup</code></td><td><code>"checkbox"</code> / <code>"checkbox-group"</code></td><td>Boolean or multi-option selection (vertical/horizontal)</td></tr>
+              <tr><td><code>Radio</code> / <code>RadioGroup</code></td><td><code>"radio"</code></td><td>Single-choice radio group</td></tr>
+              <tr><td><code>Switch</code></td><td><code>"switch"</code></td><td>Accessible toggle switch</td></tr>
+              <tr><td><code>Slider</code></td><td><code>"slider"</code></td><td>Range slider with <code>min</code>, <code>max</code>, <code>step</code>, <code>showValue</code></td></tr>
+              <tr><td><code>ColorPicker</code></td><td><code>"color"</code></td><td>Color selection input</td></tr>
+              <tr><td><code>RatingInput</code></td><td><code>"rating"</code></td><td>Star rating input</td></tr>
+              <tr><td><code>TagInput</code></td><td><code>"tags"</code></td><td>Multi-tag chip input</td></tr>
+              <tr><td><code>HiddenInput</code></td><td><code>"hidden"</code></td><td>Hidden native input</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Security, Indian IDs, Files &amp; Media</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Component</th><th>Schema <code>type</code></th><th>Category</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>StrengthPassword</code></td><td><code>"password-strength"</code></td><td>Password with strength meter (<code>passwordScore</code>)</td></tr>
+              <tr><td><code>PANInput</code></td><td><code>"pan"</code></td><td>Indian PAN card input (auto format validation)</td></tr>
+              <tr><td><code>GSTINInput</code></td><td><code>"gstin"</code></td><td>Indian GSTIN input (checksum validation)</td></tr>
+              <tr><td><code>AadhaarInput</code></td><td><code>"aadhaar"</code></td><td>Indian Aadhaar input (Verhoeff validation)</td></tr>
+              <tr><td><code>OTPInput</code> / <code>PINInput</code></td><td><code>"otp"</code> / <code>"pin"</code></td><td>Segmented verification code inputs</td></tr>
+              <tr><td><code>FileInput</code> / <code>MultiFileInput</code> / <code>ImageCrop</code></td><td><code>"file"</code> / <code>"multi-file"</code> / <code>"image-crop"</code></td><td>File upload and image cropping</td></tr>
+              <tr><td><code>RichTextEditor</code></td><td><code>"rich-text"</code></td><td>Rich text editor</td></tr>
+              <tr><td><code>SignaturePad</code></td><td><code>"signature"</code></td><td>Canvas signature capture</td></tr>
+              <tr><td><code>VoiceInput</code></td><td><code>"voice"</code></td><td>Voice input widget</td></tr>
+              <tr><td><code>CameraCapture</code></td><td><code>"camera"</code></td><td>Camera photo capture</td></tr>
+              <tr><td><code>BarcodeScanner</code></td><td><code>"scanner"</code></td><td>Barcode scanner widget</td></tr>
+              <tr><td><code>SpreadsheetImport</code></td><td><code>"import"</code></td><td>CSV/Spreadsheet import widget</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2><code>Select</code> (<code>omstack-form/select</code>)</h2>
+        <p>Full-featured accessible dropdown supporting single/multi select, search &amp; filtering, creatable options, grouping, async pagination (<code>page</code>, <code>offset</code>, <code>cursor</code>), request caching &amp; retries, portals, custom slot components, and virtualization for 10,000+ options.</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">tsx</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>import { Select } from "omstack-form";
+
+const options = [
+  { label: "React", value: "react", group: "Frontend" },
+  { label: "TypeScript", value: "ts", group: "Language" },
+  { label: "Vite", value: "vite", group: "Build" },
+];
+
+export function TechSelect() {
+  return (
+    &lt;Select
+      label="Technologies"
+      options={options}
+      isMulti
+      isSearchable
+      isClearable
+      virtualize
+      groupKey="group"
+      onChange={(val, opt, meta) =&gt; console.log(val, opt, meta)}
+    /&gt;
+  );
+}</code></pre>
+        </div>
+
+        <h2><code>DatePicker</code> (<code>omstack-form/calendar</code>)</h2>
+        <p>Supports single date, date ranges, datetime with interactive time wheel (<code>showTime</code>, <code>timeFormat: "12h" | "24h"</code>), locale month/weekday formatting, min/max constraints, and weekend/custom date disabling.</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">tsx</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>import { DatePicker } from "omstack-form";
+
+export function DeliveryDate() {
+  return (
+    &lt;DatePicker
+      label="Delivery Date"
+      dateFormat="dd-mm-yyyy"
+      disableWeekends
+      showTodayButton
+      clearable
+      onChange={(value) =&gt; console.log("Picked:", value)}
+    /&gt;
+  );
+}</code></pre>
+        </div>
+
+        <div class="pager">
+          <a class="pager-link" href="form-creation.html">
+            <span class="pager-label">&larr; Previous</span>
+            <span class="pager-title">Form Creation</span>
+          </a>
+          <a class="pager-link pager-link--next" href="validation.html">
+            <span class="pager-label">Next &rarr;</span>
+            <span class="pager-title">Validation</span>
+          </a>
+        </div>
+
+        <footer class="docs-footer">
+          <span>OmStack Form Engine v0.1.0</span>
+          <span>Fields &amp; Components</span>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="assets/docs.js"></script>
+</body>
+</html>

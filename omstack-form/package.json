@@ -1,0 +1,80 @@
+{
+  "name": "omstack-form",
+  "version": "0.1.0",
+  "description": "OmStack — Zero-dependency, high-performance, schema-driven React Form Engine",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./text-input.schema.json": "./dist/text-input.schema.json",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/formHooks.d.ts",
+      "import": "./dist/core.js"
+    },
+    "./fields": {
+      "types": "./dist/form/FormField.d.ts",
+      "import": "./dist/fields.js"
+    },
+    "./fields/advanced": {
+      "types": "./dist/form/FormField.d.ts",
+      "import": "./dist/fields.js"
+    },
+    "./select": {
+      "types": "./dist/fields/select/Select.d.ts",
+      "import": "./dist/select.js"
+    },
+    "./calendar": {
+      "types": "./dist/fields/calendar/DatePicker.d.ts",
+      "import": "./dist/calendar.js"
+    },
+    "./validation": {
+      "types": "./dist/validation/validators.d.ts",
+      "import": "./dist/validation.js"
+    },
+    "./schema": {
+      "types": "./dist/form/DynamicForm.d.ts",
+      "import": "./dist/schema.js"
+    },
+    "./styles/structure.css": "./dist/styles/structure.css",
+    "./styles/theme.css": "./dist/styles/theme.css",
+    "./styles/omstack-form.css": "./dist/styles/omstack-form.css",
+    "./input-fields.schema.json": "./schemas/omstack-form.schema.json",
+    "./omstack-form.schema.json": "./schemas/omstack-form.schema.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "schemas/omstack-form.schema.json"
+  ],
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^26.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.7"
+  }
+}
